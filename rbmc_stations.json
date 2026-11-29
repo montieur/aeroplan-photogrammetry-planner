@@ -1,0 +1,1126 @@
+{
+  "version": "ibge-rbmc-csv",
+  "note": "Coordenadas planimétricas SIRGAS2000 (RBMC.csv IBGE). Apenas estações com distância ao centróide da AOI <= 50 km são mostradas.",
+  "stations": [
+    {
+      "code": "ALAR",
+      "name": "ALAR (AL)",
+      "lat": -9.74922456,
+      "lon": -36.65341989,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "ALMC",
+      "name": "ALMC (AL)",
+      "lat": -9.46527858,
+      "lon": -35.82653975,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "AMCO",
+      "name": "AMCO (AM)",
+      "lat": -4.87198932,
+      "lon": -65.33397892,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "AMCR",
+      "name": "AMCR (AM)",
+      "lat": -4.08582284,
+      "lon": -63.14220381,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "AMHA",
+      "name": "AMHA (AM)",
+      "lat": -7.51674956,
+      "lon": -63.02840132,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "AMPT",
+      "name": "AMPT (AM)",
+      "lat": -2.65423516,
+      "lon": -56.74836909,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "AMTE",
+      "name": "AMTE (AM)",
+      "lat": -3.34569036,
+      "lon": -64.70665009,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "AMTG",
+      "name": "AMTG (AM)",
+      "lat": -4.23051349,
+      "lon": -69.91471923,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "AMUA",
+      "name": "AMUA (AM)",
+      "lat": -3.09184208,
+      "lon": -60.01815706,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "APLJ",
+      "name": "APLJ (AP)",
+      "lat": -0.82200133,
+      "lon": -52.51559309,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "APMA",
+      "name": "APMA (AP)",
+      "lat": 0.04703506,
+      "lon": -51.09713601,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "APS1",
+      "name": "APS1 (AP)",
+      "lat": -0.05951355,
+      "lon": -51.16649729,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "BABJ",
+      "name": "BABJ (BA)",
+      "lat": -13.26145978,
+      "lon": -43.54706544,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "BABR",
+      "name": "BABR (BA)",
+      "lat": -12.15004295,
+      "lon": -44.99489508,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "BAIC",
+      "name": "BAIC (BA)",
+      "lat": -11.32744111,
+      "lon": -41.86504966,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "BAIL",
+      "name": "BAIL (BA)",
+      "lat": -14.79660267,
+      "lon": -39.1723851,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "BAIT",
+      "name": "BAIT (BA)",
+      "lat": -12.52134707,
+      "lon": -40.28865655,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "BAPA",
+      "name": "BAPA (BA)",
+      "lat": -9.39014689,
+      "lon": -38.21546204,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "BATF",
+      "name": "BATF (BA)",
+      "lat": -17.55487149,
+      "lon": -39.74334458,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "BAVC",
+      "name": "BAVC (BA)",
+      "lat": -14.88831229,
+      "lon": -40.80270244,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "BELE",
+      "name": "BELE (PA)",
+      "lat": -1.40879547,
+      "lon": -48.46254961,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "BEPA",
+      "name": "BEPA (PA)",
+      "lat": -1.46080834,
+      "lon": -48.44140705,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "BOAV",
+      "name": "BOAV (RR)",
+      "lat": 2.84518235,
+      "lon": -60.70111493,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "BRAZ",
+      "name": "BRAZ (DF)",
+      "lat": -15.94747534,
+      "lon": -47.87786898,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "BRFT",
+      "name": "BRFT (CE)",
+      "lat": -3.87744738,
+      "lon": -38.42553716,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "CEEU",
+      "name": "CEEU (CE)",
+      "lat": -3.87754882,
+      "lon": -38.42554059,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "CEFE",
+      "name": "CEFE (ES)",
+      "lat": -20.31079446,
+      "lon": -40.31945489,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "CEFT",
+      "name": "CEFT (CE)",
+      "lat": -3.71081172,
+      "lon": -38.47291786,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "CESB",
+      "name": "CESB (CE)",
+      "lat": -3.68126997,
+      "lon": -40.33748675,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "CHPI",
+      "name": "CHPI (SP)",
+      "lat": -22.68714628,
+      "lon": -44.9851583,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "CORU",
+      "name": "CORU (MS)",
+      "lat": -19.00028141,
+      "lon": -57.62961473,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "CRAT",
+      "name": "CRAT (CE)",
+      "lat": -7.23801871,
+      "lon": -39.4156055,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "CRUZ",
+      "name": "CRUZ (AC)",
+      "lat": -7.61116266,
+      "lon": -72.67211015,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "CUIB",
+      "name": "CUIB (MT)",
+      "lat": -15.55526299,
+      "lon": -56.06986655,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "EACH",
+      "name": "EACH (SP)",
+      "lat": -23.48155046,
+      "lon": -46.49969691,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "EESC",
+      "name": "EESC (SP)",
+      "lat": -22.00494889,
+      "lon": -47.89918047,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "ESNV",
+      "name": "ESNV (ES)",
+      "lat": -18.71351505,
+      "lon": -40.37771068,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "GOGY",
+      "name": "GOGY (GO)",
+      "lat": -16.66472847,
+      "lon": -49.25467304,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "GOJA",
+      "name": "GOJA (GO)",
+      "lat": -17.88327893,
+      "lon": -51.72610889,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "GOUR",
+      "name": "GOUR (GO)",
+      "lat": -14.50922562,
+      "lon": -49.14358436,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "GUAI",
+      "name": "GUAI (PR)",
+      "lat": -24.08406962,
+      "lon": -54.26239907,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "IFSC",
+      "name": "IFSC (SC)",
+      "lat": -27.59443326,
+      "lon": -48.54208339,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "ILHA",
+      "name": "ILHA (SP)",
+      "lat": -20.42778478,
+      "lon": -51.34338477,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "IMPZ",
+      "name": "IMPZ (MA)",
+      "lat": -5.49176623,
+      "lon": -47.49723459,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "ITAI",
+      "name": "ITAI (PR)",
+      "lat": -25.42067845,
+      "lon": -54.58829302,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MABA",
+      "name": "MABA (PA)",
+      "lat": -5.36237867,
+      "lon": -49.12229766,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MABB",
+      "name": "MABB (MA)",
+      "lat": -4.24095921,
+      "lon": -44.81572254,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MGBH",
+      "name": "MGBH (MG)",
+      "lat": -19.94190085,
+      "lon": -43.92489697,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MGGV",
+      "name": "MGGV (MG)",
+      "lat": -18.83001966,
+      "lon": -41.9759887,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MGIN",
+      "name": "MGIN (MG)",
+      "lat": -22.31856202,
+      "lon": -46.32802405,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MGJA",
+      "name": "MGJA (MG)",
+      "lat": -15.44757973,
+      "lon": -44.36824812,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MGJF",
+      "name": "MGJF (MG)",
+      "lat": -21.77683267,
+      "lon": -43.37257774,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MGJP",
+      "name": "MGJP (MG)",
+      "lat": -19.85198572,
+      "lon": -43.96508901,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MGLA",
+      "name": "MGLA (MG)",
+      "lat": -21.22906449,
+      "lon": -44.97489895,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MGMC",
+      "name": "MGMC (MG)",
+      "lat": -16.71639215,
+      "lon": -43.85831659,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MGMT",
+      "name": "MGMT (MG)",
+      "lat": -18.72410353,
+      "lon": -47.52379501,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MGRP",
+      "name": "MGRP (MG)",
+      "lat": -19.20986062,
+      "lon": -46.13255182,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MGTO",
+      "name": "MGTO (MG)",
+      "lat": -17.8839965,
+      "lon": -41.49847635,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MGUB",
+      "name": "MGUB (MG)",
+      "lat": -18.91916334,
+      "lon": -48.25604935,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MSAQ",
+      "name": "MSAQ (MS)",
+      "lat": -20.45294334,
+      "lon": -55.67116465,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MSBL",
+      "name": "MSBL (MS)",
+      "lat": -22.10688814,
+      "lon": -56.53094235,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MSDR",
+      "name": "MSDR (MS)",
+      "lat": -22.19410628,
+      "lon": -54.93040182,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MSGR",
+      "name": "MSGR (MS)",
+      "lat": -20.44536725,
+      "lon": -54.72340542,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MSJR",
+      "name": "MSJR (MS)",
+      "lat": -21.49844684,
+      "lon": -56.1589799,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MSMJ",
+      "name": "MSMJ (MS)",
+      "lat": -21.61820895,
+      "lon": -55.13795626,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MSMN",
+      "name": "MSMN (MS)",
+      "lat": -23.92354259,
+      "lon": -54.28658451,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MSNV",
+      "name": "MSNV (MS)",
+      "lat": -23.02204089,
+      "lon": -54.1920671,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MSPM",
+      "name": "MSPM (MS)",
+      "lat": -21.69769151,
+      "lon": -57.88402171,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MSPP",
+      "name": "MSPP (MS)",
+      "lat": -22.62162462,
+      "lon": -55.60885377,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MTCA",
+      "name": "MTCA (MT)",
+      "lat": -16.13046811,
+      "lon": -57.6908393,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MTGA",
+      "name": "MTGA (MT)",
+      "lat": -15.87529011,
+      "lon": -52.31207108,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MTJI",
+      "name": "MTJI (MT)",
+      "lat": -11.44874472,
+      "lon": -58.7235846,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MTLA",
+      "name": "MTLA (MT)",
+      "lat": -15.22828234,
+      "lon": -59.35046865,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MTLE",
+      "name": "MTLE (MT)",
+      "lat": -15.55376621,
+      "lon": -54.2824666,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MTSC",
+      "name": "MTSC (MT)",
+      "lat": -16.68752906,
+      "lon": -56.17433171,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "MTSR",
+      "name": "MTSR (MT)",
+      "lat": -12.54523493,
+      "lon": -55.72741303,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "NAUS",
+      "name": "NAUS (AM)",
+      "lat": -3.02291966,
+      "lon": -60.05501664,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "NEIA",
+      "name": "NEIA (SP)",
+      "lat": -25.02023931,
+      "lon": -47.92496852,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "OBRA",
+      "name": "OBRA",
+      "lat": -27.47361359,
+      "lon": -55.1302817,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "ONRJ",
+      "name": "ONRJ (RJ)",
+      "lat": -22.89570056,
+      "lon": -43.2243316,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PAAR",
+      "name": "PAAR (PA)",
+      "lat": -3.21167665,
+      "lon": -52.212763,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PACO",
+      "name": "PACO",
+      "lat": -29.71426714,
+      "lon": -57.08636622,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PAIT",
+      "name": "PAIT (PA)",
+      "lat": -4.28765675,
+      "lon": -56.0363558,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PASM",
+      "name": "PASM (PA)",
+      "lat": -2.42796798,
+      "lon": -54.72890121,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PBCG",
+      "name": "PBCG (PB)",
+      "lat": -7.21367781,
+      "lon": -35.90713769,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PBJP",
+      "name": "PBJP (PB)",
+      "lat": -7.13627811,
+      "lon": -34.87342398,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PBPT",
+      "name": "PBPT (PB)",
+      "lat": -7.07489293,
+      "lon": -37.2863129,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PEAF",
+      "name": "PEAF (PE)",
+      "lat": -7.76411208,
+      "lon": -37.63195523,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PECA",
+      "name": "PECA (PE)",
+      "lat": -8.22599094,
+      "lon": -35.98102391,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PEPE",
+      "name": "PEPE (PE)",
+      "lat": -9.38441823,
+      "lon": -40.50612362,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PERC",
+      "name": "PERC (PE)",
+      "lat": -8.05880089,
+      "lon": -34.95038468,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PICR",
+      "name": "PICR (PI)",
+      "lat": -10.43018946,
+      "lon": -45.17320394,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PIFL",
+      "name": "PIFL (PI)",
+      "lat": -6.78812759,
+      "lon": -43.04115626,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PISR",
+      "name": "PISR (PI)",
+      "lat": -9.03069345,
+      "lon": -42.70275882,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PITN",
+      "name": "PITN (PI)",
+      "lat": -5.10248156,
+      "lon": -42.79302922,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "POAL",
+      "name": "POAL (RS)",
+      "lat": -30.07404243,
+      "lon": -51.11976479,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "POLI",
+      "name": "POLI (SP)",
+      "lat": -23.55564786,
+      "lon": -46.730312,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "POVE",
+      "name": "POVE (RO)",
+      "lat": -8.70933659,
+      "lon": -63.89631978,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PPTE",
+      "name": "PPTE (SP)",
+      "lat": -22.11990474,
+      "lon": -51.40853402,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PRCL",
+      "name": "PRCL (PR)",
+      "lat": -24.9879909,
+      "lon": -53.45101256,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PRCV",
+      "name": "PRCV (PR)",
+      "lat": -24.96275473,
+      "lon": -53.4663292,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PRGU",
+      "name": "PRGU (PR)",
+      "lat": -25.38399834,
+      "lon": -51.48757782,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PRMA",
+      "name": "PRMA (PR)",
+      "lat": -23.40968829,
+      "lon": -51.93842421,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PRPI",
+      "name": "PRPI (PR)",
+      "lat": -25.38673185,
+      "lon": -49.12654345,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "PRUR",
+      "name": "PRUR (PR)",
+      "lat": -23.80608449,
+      "lon": -53.32066073,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "RIOB",
+      "name": "RIOB (AC)",
+      "lat": -9.96545905,
+      "lon": -67.80281163,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "RJCG",
+      "name": "RJCG (RJ)",
+      "lat": -21.76486581,
+      "lon": -41.32615575,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "RJFB",
+      "name": "RJFB (RJ)",
+      "lat": -22.28626205,
+      "lon": -42.54110457,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "RJNI",
+      "name": "RJNI (RJ)",
+      "lat": -22.90593577,
+      "lon": -43.13380398,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "RJRE",
+      "name": "RJRE (RJ)",
+      "lat": -22.45271331,
+      "lon": -44.38022199,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "RJVA",
+      "name": "RJVA (RJ)",
+      "lat": -22.40221101,
+      "lon": -43.65186274,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "RNNA",
+      "name": "RNNA (RN)",
+      "lat": -5.83614061,
+      "lon": -35.20770792,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "RNPF",
+      "name": "RNPF (RN)",
+      "lat": -6.13176728,
+      "lon": -38.20682832,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "ROCO",
+      "name": "ROCO (RO)",
+      "lat": -13.11411041,
+      "lon": -60.48625471,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "ROGU",
+      "name": "ROGU (RO)",
+      "lat": -10.7617336,
+      "lon": -65.3154331,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "ROJI",
+      "name": "ROJI (RO)",
+      "lat": -10.86390089,
+      "lon": -61.95971538,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "ROSA",
+      "name": "ROSA (SP)",
+      "lat": -22.52330371,
+      "lon": -52.95208848,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "RSAL",
+      "name": "RSAL (RS)",
+      "lat": -29.78944546,
+      "lon": -55.76883972,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "RSCL",
+      "name": "RSCL (RS)",
+      "lat": -28.14188036,
+      "lon": -54.75475928,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "RSPE",
+      "name": "RSPE (RS)",
+      "lat": -31.80244945,
+      "lon": -52.41762854,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "RSPF",
+      "name": "RSPF (RS)",
+      "lat": -28.22813983,
+      "lon": -52.39062023,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "RSSL",
+      "name": "RSSL (RS)",
+      "lat": -29.79299482,
+      "lon": -51.15242215,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SAGA",
+      "name": "SAGA (AM)",
+      "lat": -0.14385447,
+      "lon": -67.05778104,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SALU",
+      "name": "SALU (MA)",
+      "lat": -2.59345947,
+      "lon": -44.21247891,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SAVO",
+      "name": "SAVO (BA)",
+      "lat": -12.93924684,
+      "lon": -38.43225372,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SCAQ",
+      "name": "SCAQ (SC)",
+      "lat": -26.39375675,
+      "lon": -48.73744077,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SCBL",
+      "name": "SCBL (SC)",
+      "lat": -26.88182915,
+      "lon": -49.13738437,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SCCA",
+      "name": "SCCA (SC)",
+      "lat": -26.77972777,
+      "lon": -51.03931313,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SCCH",
+      "name": "SCCH (SC)",
+      "lat": -27.13756575,
+      "lon": -52.59950675,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SCCR",
+      "name": "SCCR (SC)",
+      "lat": -28.67784762,
+      "lon": -49.33173286,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SCFL",
+      "name": "SCFL (SC)",
+      "lat": -27.59937948,
+      "lon": -48.51953377,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SCIM",
+      "name": "SCIM (SC)",
+      "lat": -28.23664579,
+      "lon": -48.65531075,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SCLA",
+      "name": "SCLA (SC)",
+      "lat": -27.79283568,
+      "lon": -50.3042613,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SEAJ",
+      "name": "SEAJ (SE)",
+      "lat": -10.9296328,
+      "lon": -37.10427789,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SJRP",
+      "name": "SJRP (SP)",
+      "lat": -20.78551898,
+      "lon": -49.35995068,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SJSP",
+      "name": "SJSP (SP)",
+      "lat": -23.20713242,
+      "lon": -45.86173778,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SMAR",
+      "name": "SMAR (RS)",
+      "lat": -29.71892388,
+      "lon": -53.71659314,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SPAR",
+      "name": "SPAR (SP)",
+      "lat": -21.18466611,
+      "lon": -50.43978813,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SPBO",
+      "name": "SPBO (SP)",
+      "lat": -22.85246737,
+      "lon": -48.43230056,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SPC1",
+      "name": "SPC1 (SP)",
+      "lat": -22.81628626,
+      "lon": -47.06269329,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SPDR",
+      "name": "SPDR (SP)",
+      "lat": -21.46160445,
+      "lon": -51.55425737,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SPFE",
+      "name": "SPFE (SP)",
+      "lat": -20.26287522,
+      "lon": -50.2286952,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SPFR",
+      "name": "SPFR (SP)",
+      "lat": -20.51057351,
+      "lon": -47.3866418,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SPJA",
+      "name": "SPJA (SP)",
+      "lat": -21.2410733,
+      "lon": -48.28670287,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SPLI",
+      "name": "SPLI (SP)",
+      "lat": -21.66520419,
+      "lon": -49.73369509,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SPOR",
+      "name": "SPOR (SP)",
+      "lat": -22.99916995,
+      "lon": -49.84328801,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SPS1",
+      "name": "SPS1 (SP)",
+      "lat": -23.47919141,
+      "lon": -47.41683518,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SPTU",
+      "name": "SPTU (SP)",
+      "lat": -21.92911781,
+      "lon": -50.49236961,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SSA1",
+      "name": "SSA1 (BA)",
+      "lat": -12.97515825,
+      "lon": -38.51648464,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "STHA",
+      "name": "STHA (PR)",
+      "lat": -24.84612209,
+      "lon": -54.34278872,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "SVIC",
+      "name": "SVIC",
+      "lat": -26.99371464,
+      "lon": -54.48752024,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "TOGU",
+      "name": "TOGU (TO)",
+      "lat": -11.74670624,
+      "lon": -49.04909857,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "TOPL",
+      "name": "TOPL (TO)",
+      "lat": -10.17105354,
+      "lon": -48.33067909,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "UBA1",
+      "name": "UBA1 (SP)",
+      "lat": -23.50017695,
+      "lon": -45.11890149,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "UFPR",
+      "name": "UFPR (PR)",
+      "lat": -25.4483686,
+      "lon": -49.23095477,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "UYAR",
+      "name": "UYAR",
+      "lat": -30.41174814,
+      "lon": -56.49068092,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "UYBU",
+      "name": "UYBU",
+      "lat": -30.25364159,
+      "lon": -57.60251953,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "UYRB",
+      "name": "UYRB",
+      "lat": -32.6073032,
+      "lon": -53.40469878,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "UYRI",
+      "name": "UYRI",
+      "lat": -30.89576291,
+      "lon": -55.55911428,
+      "source": "ibge_csv"
+    },
+    {
+      "code": "VICO",
+      "name": "VICO (MG)",
+      "lat": -20.76150055,
+      "lon": -42.86998949,
+      "source": "ibge_csv"
+    }
+  ]
+}

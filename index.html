@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroPlan - Planeamento de Voo Fotogramétrico</title>
+    
+    <script src="vendor/tailwind.js"></script>
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+    <script src="vendor/leaflet/leaflet.js"></script>
+    <script src="vendor/turf.min.js"></script>
+    <script src="vendor/shp.js"></script>
+    <script src="vendor/lucide.min.js"></script>
+    <script src="vendor/tokml.js"></script>
+    <script src="vendor/togeojson.umd.js"></script>
+    <script src="vendor/jszip.min.js"></script>
+    
+    <!-- Módulos de Exportação PDF -->
+    <script src="vendor/html2canvas.min.js"></script>
+    <script src="vendor/jspdf.umd.min.js"></script>
+    <script src="vendor/pdf-lib.min.js"></script>
+    <script src="vendor/html2pdf.bundle.min.js"></script>
+    <script src="vendor/proj4.js"></script>
+    <script src="sirgas_utm.js"></script>
+    <script src="vendor/sql-wasm.js"></script>
+    <script src="gpkg_export.js"></script>
+    <script>
+    /* Guarda de bibliotecas: se algum script local falhar a carregar (rede/antivírus/cache),
+       tenta de novo uma vez antes de o app arrancar, em vez de rebentar com "x is not defined". */
+    (function () {
+        var libs = [
+            ["tailwind", "vendor/tailwind.js"], ["L", "vendor/leaflet/leaflet.js"],
+            ["turf", "vendor/turf.min.js"], ["shp", "vendor/shp.js"],
+            ["lucide", "vendor/lucide.min.js"], ["tokml", "vendor/tokml.js"],
+            ["toGeoJSON", "vendor/togeojson.umd.js"], ["JSZip", "vendor/jszip.min.js"],
+            ["html2canvas", "vendor/html2canvas.min.js"], ["jspdf", "vendor/jspdf.umd.min.js"],
+            ["PDFLib", "vendor/pdf-lib.min.js"], ["html2pdf", "vendor/html2pdf.bundle.min.js"],
+            ["proj4", "vendor/proj4.js"], ["computeSirgasUtmForLngLat", "sirgas_utm.js"],
+            ["initSqlJs", "vendor/sql-wasm.js"], ["exportAeroPlanGpkg", "gpkg_export.js"]
+        ];
+        var failed = [];
+        libs.forEach(function (l) {
+            if (typeof window[l[0]] !== "undefined") return;
+            try {
+                var x = new XMLHttpRequest();
+                x.open("GET", l[1] + "?retry=" + Date.now(), false);
+                x.send();
+                if (x.status === 200) (0, eval)(x.responseText);
+            } catch (e) {}
+            if (typeof window[l[0]] === "undefined") failed.push(l[1]);
+        });
+        if (failed.length) {
+            window.addEventListener("DOMContentLoaded", function () {
+                var d = document.createElement("div");
+                d.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:99999;background:#7f1d1d;color:#fff;padding:8px 12px;font:12px sans-serif";
+                d.textContent = "Falha ao carregar: " + failed.join(", ") + " — recarregue com Ctrl+F5.";
+                document.body.appendChild(d);
+            });
+        }
+    })();
+    </script>
+
+    <style>
+        /* Interface limpa: sem área carregada, esconde camadas, legenda e bússola do mapa e o botão duplicado do cabeçalho */
+        body:not(.has-aoi) #map-layers-panel,
+        body:not(.has-aoi) #legend-panel,
+        body:not(.has-aoi) #header-upload-btn { display: none !important; }
+
+        :root {
+            --aeroplan-blue: #1e3a8a;
+            --aeroplan-green: #22C55E;
+            --aeroplan-dark: #010409;
+            --aeroplan-panel: #0d1117;
+            --aeroplan-amber: #f59e0b;
+        }
+        #map { height: 100%; width: 100%; background: var(--aeroplan-dark); cursor: default; }
+        .map-crosshair { cursor: crosshair !important; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #334155; }
+        
+        .map-frame { position: relative; flex: 1; overflow: hidden; border-left: 1px solid #1e293b; display: flex; flex-direction: column; }
+        #capture-zone.aeroplan-pdf-capture { min-height: 0 !important; }
+        #capture-zone.aeroplan-pdf-capture #map {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+        }
+        
+        .north-arrow {
+            position: absolute; top: 20px; right: 20px; z-index: 1000;
+            background: rgba(15, 23, 42, 0.9); padding: 8px; border-radius: 8px;
+            border: 1px solid var(--aeroplan-green); pointer-events: none;
+        }
+
+        .bairro-rename-input:focus {
+            outline: none;
+            border-color: rgba(139, 92, 246, 0.75);
+            box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.35);
+        }
+        .bairro-seq-marker { background: transparent !important; border: none !important; }
+        .bairro-seq-marker__badge {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: rgba(15, 23, 42, 0.94); border: 2px solid #fff;
+            color: #fff; font-size: 8px; font-weight: 900;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.6);
+            line-height: 1; white-space: nowrap;
+            pointer-events: auto;
+        }
+        .bairro-seq-marker__badge--priority {
+            border-color: #c4b5fd;
+            box-shadow: 0 0 0 2px rgba(124,58,237,0.55), 0 2px 12px rgba(0,0,0,0.65);
+        }
+        .bairro-seq-marker__star {
+            font-size: 6px; margin-left: 1px; color: #fde68a; vertical-align: super;
+        }
+        .bairro-seq-marker__badge--export {
+            width: 28px; height: 28px; font-size: 10px; border-width: 2px;
+        }
+        .bairro-seq-marker__pill {
+            display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+            min-width: 34px; padding: 3px 5px; border-radius: 999px;
+            background: rgba(15, 23, 42, 0.94); border: 2px solid #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.55);
+            pointer-events: auto; line-height: 1.1;
+        }
+        .bairro-seq-marker__pill--export {
+            min-width: 44px; padding: 4px 7px;
+        }
+        .bairro-seq-marker__pill--priority { border-color: #c4b5fd; }
+        .bairro-seq-marker__pill-seq {
+            font-size: 9px; font-weight: 900; color: #fff;
+        }
+        .bairro-seq-marker__pill-sub {
+            font-size: 6px; font-weight: 700; color: #fde68a; margin-top: 1px;
+        }
+        .bairro-seq-marker--export .bairro-seq-marker__pill-seq { font-size: 10px; }
+        .bairro-seq-marker--export .bairro-seq-marker__pill-sub { font-size: 7px; }
+        .bairro-seq-marker__card {
+            min-width: 78px; padding: 4px 6px 5px;
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.94);
+            border: 1.5px solid rgba(255,255,255,0.85);
+            box-shadow: 0 3px 12px rgba(0,0,0,0.55);
+            text-align: center; line-height: 1.15;
+            pointer-events: none;
+        }
+        .bairro-seq-marker__card--priority {
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 2px rgba(124,58,237,0.45), 0 3px 14px rgba(0,0,0,0.6);
+        }
+        .bairro-seq-marker__card--export {
+            min-width: 108px; padding: 6px 8px 7px; border-radius: 10px;
+        }
+        .bairro-seq-marker__seq {
+            font-size: 9px; font-weight: 900; color: #fff;
+            letter-spacing: 0.04em;
+        }
+        .bairro-seq-marker__card--export .bairro-seq-marker__seq { font-size: 11px; }
+        .bairro-seq-marker__meta {
+            font-size: 7px; font-weight: 700; color: #cbd5e1;
+            margin-top: 2px; white-space: nowrap;
+        }
+        .bairro-seq-marker__card--export .bairro-seq-marker__meta { font-size: 8.5px; }
+        .bairro-seq-marker__days { color: #fde68a; }
+        .bairro-seq-marker--export .bairro-seq-marker__badge {
+            width: 26px; height: 26px; font-size: 10px;
+            border-width: 2px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.65);
+        }
+        #capture-zone.choropleth-capture-mode .north-arrow { display: none !important; }
+        #capture-zone.choropleth-capture-mode .leaflet-control-zoom { display: none !important; }
+        #capture-zone.choropleth-capture-mode.choropleth-export-preview .leaflet-control-zoom { display: block !important; }
+        .choropleth-export-modal {
+            position: fixed; inset: 0; z-index: 12000;
+            display: flex; align-items: flex-end; justify-content: center;
+            padding: 0 20px 28px; pointer-events: none;
+        }
+        .choropleth-export-modal.hidden { display: none !important; }
+        .mission-config-modal {
+            position: fixed; inset: 0; z-index: 11500;
+            display: flex; align-items: center; justify-content: center;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.62);
+            backdrop-filter: blur(5px);
+        }
+        .mission-config-modal.hidden { display: none !important; }
+        .mission-config-panel {
+            width: min(540px, calc(100vw - 32px));
+            max-height: min(88vh, 680px);
+            overflow-y: auto;
+            background: rgba(10, 13, 20, 0.97);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            border-radius: 16px;
+            padding: 16px 18px 14px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+        }
+        .mission-config-panel h3 {
+            margin: 0 0 2px 0; font-size: 12px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 0.07em; color: #93c5fd;
+        }
+        .mission-config-panel .mission-config-sub {
+            margin: 0 0 14px 0; font-size: 9px; color: #64748b; line-height: 1.45;
+        }
+        .mission-config-summary {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+            margin-bottom: 14px; padding: 10px 12px;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+            border-radius: 12px;
+        }
+        .mission-config-summary .summary-item {
+            display: flex; flex-direction: column; gap: 2px;
+        }
+        .mission-config-summary .summary-label {
+            font-size: 7px; font-weight: 900; text-transform: uppercase;
+            letter-spacing: 0.06em; color: #64748b;
+        }
+        .mission-config-summary .summary-value {
+            font-size: 13px; font-weight: 900; color: #e2e8f0;
+            font-family: ui-monospace, monospace;
+        }
+        .mission-config-summary .summary-value--green { color: #22c55e; }
+        .mission-config-summary .summary-value--purple { color: #c084fc; }
+        .mission-config-summary .summary-value--cyan { color: #22d3ee; }
+        .mission-config-summary .summary-span-2 { grid-column: 1 / -1; }
+        .mission-config-actions {
+            display: flex; gap: 8px; margin-top: 12px; padding-top: 12px;
+            border-top: 1px solid rgba(51, 65, 85, 0.6);
+        }
+        .mission-config-actions button {
+            flex: 1; font-size: 9px; font-weight: 900; text-transform: uppercase;
+            letter-spacing: 0.05em; padding: 10px 12px; border-radius: 10px;
+        }
+        .btn-mission-close {
+            background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(71, 85, 105, 0.7);
+            color: #cbd5e1;
+        }
+        .btn-mission-apply {
+            background: rgba(37, 99, 235, 0.35); border: 1px solid rgba(59, 130, 246, 0.55);
+            color: #bfdbfe;
+        }
+        .choropleth-export-panel {
+            pointer-events: auto;
+            width: min(520px, calc(100vw - 40px));
+            margin-left: clamp(0px, 18vw, 340px);
+            background: rgba(10, 13, 20, 0.94);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 14px;
+            padding: 12px 14px 12px;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.55);
+            backdrop-filter: blur(8px);
+        }
+        .choropleth-export-panel h3 {
+            margin: 0 0 4px 0; font-size: 11px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 0.06em; color: #e0f2fe;
+        }
+        .choropleth-export-panel p {
+            margin: 0 0 10px 0; font-size: 9px; color: #94a3b8; line-height: 1.4;
+        }
+        .choropleth-export-zoom-row {
+            display: grid; grid-template-columns: auto 1fr;
+            align-items: center; gap: 6px 10px;
+            margin-bottom: 10px;
+        }
+        .choropleth-export-zoom-row input[type="range"] {
+            grid-column: 1 / -1; width: 100%; min-width: 0;
+        }
+        .choropleth-export-zoom-meta {
+            font-size: 9px; font-weight: 700; color: #7dd3fc;
+            font-family: ui-monospace, monospace;
+        }
+        .choropleth-export-actions {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+        }
+        .choropleth-export-actions button {
+            font-size: 8px; font-weight: 900; text-transform: uppercase;
+            letter-spacing: 0.04em; padding: 9px 10px; border-radius: 8px;
+        }
+        .choropleth-export-actions .btn-choro-download {
+            grid-column: 1 / -1;
+        }
+        .btn-choro-reset {
+            border: 1px solid #475569; background: #1e293b; color: #cbd5e1;
+        }
+        .btn-choro-cancel {
+            border: 1px solid #64748b; background: transparent; color: #94a3b8;
+        }
+        .btn-choro-download {
+            border: 1px solid #38bdf8; background: #0c4a6e; color: #e0f2fe;
+        }
+        .bairros-choropleth-legend {
+            position: absolute; bottom: 30px; left: 20px; z-index: 1001;
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid #1e3a8a;
+            border-radius: 10px;
+            padding: 0;
+            width: 300px;
+            height: min(55vh, 420px);
+            min-width: 240px;
+            min-height: 140px;
+            max-width: min(480px, 92vw);
+            max-height: 85vh;
+            resize: both;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+            font-size: 10px;
+            color: #0f172a;
+            pointer-events: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .bairros-choropleth-legend__header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 8px 6px 6px;
+            border-bottom: 1px solid rgba(30, 58, 138, 0.14);
+            flex-shrink: 0;
+            background: rgba(248, 250, 252, 0.98);
+            border-radius: 8px 8px 0 0;
+        }
+        .bairros-choropleth-legend__header .map-floating-drag-handle {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: 1px solid rgba(30, 58, 138, 0.18);
+            color: #1e3a8a;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        .bairros-choropleth-legend__title {
+            margin: 0;
+            flex: 1;
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #1e3a8a;
+            letter-spacing: 0.04em;
+            line-height: 1.2;
+        }
+        .bairros-choropleth-legend__body {
+            flex: 1;
+            min-height: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding: 8px 12px 10px;
+            scrollbar-gutter: stable;
+        }
+        .bairros-choropleth-legend--export {
+            left: auto; right: 24px; top: 72px; bottom: 24px;
+            max-width: min(660px, 46vw);
+            max-height: none;
+            height: auto;
+            width: min(620px, 44vw);
+            min-height: 0;
+            resize: none;
+            overflow: visible;
+            font-size: 14px;
+            line-height: 1.45;
+            border-width: 3px;
+        }
+        .bairros-choropleth-legend--export .bairros-choropleth-legend__body {
+            overflow: visible;
+            flex: none;
+            padding: 0 16px 14px;
+        }
+        .bairros-choropleth-legend--export .bairros-choropleth-legend__header {
+            padding: 14px 16px 10px;
+            border-radius: 0;
+        }
+        .bairros-choropleth-legend--export .bairros-choropleth-legend__header .map-floating-drag-handle {
+            display: none;
+        }
+        .bairros-choropleth-legend--export .bairros-choropleth-legend__title {
+            font-size: 17px;
+        }
+        .bairros-choropleth-legend.hidden { display: none !important; }
+
+        .mission-config-legend {
+            position: absolute; top: 92px; left: 20px; z-index: 1001;
+            background: rgba(10, 16, 28, 0.96);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            border-radius: 10px;
+            width: 272px;
+            max-width: min(320px, 90vw);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+            font-size: 10px;
+            color: #e2e8f0;
+            pointer-events: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .mission-config-legend.hidden { display: none !important; }
+        .mission-config-legend__header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 8px 6px 6px;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.22);
+            flex-shrink: 0;
+            background: rgba(15, 23, 42, 0.85);
+            border-radius: 9px 9px 0 0;
+        }
+        .mission-config-legend__header .map-floating-drag-handle {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            color: #93c5fd;
+            background: rgba(15, 23, 42, 0.9);
+        }
+        .mission-config-legend__title {
+            margin: 0;
+            flex: 1;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #93c5fd;
+            letter-spacing: 0.06em;
+            line-height: 1.25;
+        }
+        .mission-config-legend__body {
+            padding: 8px 10px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .mission-config-legend__section {
+            font-size: 7px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #64748b;
+            padding-top: 2px;
+            border-top: 1px solid rgba(51, 65, 85, 0.55);
+            margin-top: 2px;
+        }
+        .mission-config-legend__section:first-child {
+            border-top: none;
+            margin-top: 0;
+            padding-top: 0;
+        }
+        .mission-config-legend__row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            line-height: 1.35;
+        }
+        .mission-config-legend__label {
+            font-size: 8px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #94a3b8;
+            flex-shrink: 0;
+        }
+        .mission-config-legend__value {
+            font-size: 9px;
+            font-weight: 800;
+            font-family: ui-monospace, monospace;
+            color: #f1f5f9;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+        .mission-config-legend__value--accent { color: #22c55e; }
+        .mission-config-legend__value--purple { color: #c084fc; }
+        .mission-config-legend__value--cyan { color: #22d3ee; }
+        .mission-config-legend__profile {
+            font-size: 8px;
+            font-weight: 700;
+            color: #cbd5e1;
+            line-height: 1.35;
+            margin-bottom: 2px;
+        }
+        #capture-zone.choropleth-capture-mode .mission-config-legend:not(.hidden) {
+            display: flex !important;
+        }
+        #capture-zone.aeroplan-pdf-capture .mission-config-legend {
+            font-size: 12px;
+        }
+
+        #capture-zone.choropleth-capture-mode {
+            display: flex;
+            flex-direction: row;
+            overflow: hidden;
+        }
+        #capture-zone.choropleth-capture-mode #map {
+            flex: 1 1 0;
+            min-width: 0;
+            height: 100% !important;
+        }
+        #capture-zone.choropleth-capture-mode .bairros-choropleth-legend:not(.hidden) {
+            position: relative !important;
+            top: auto !important;
+            right: auto !important;
+            bottom: auto !important;
+            left: auto !important;
+            flex: 0 0 auto;
+            align-self: stretch;
+            height: auto !important;
+            max-height: 100% !important;
+            margin: 0;
+            box-sizing: border-box;
+            border-radius: 0;
+            border-left: 3px solid #1e3a8a;
+            box-shadow: none;
+        }
+        #capture-zone.aeroplan-pdf-capture.choropleth-capture-mode {
+            overflow: hidden !important;
+        }
+        #capture-zone.aeroplan-pdf-capture.choropleth-capture-mode #map {
+            flex: 1 1 0 !important;
+            min-width: 0 !important;
+            width: auto !important;
+            height: 100% !important;
+        }
+        .bairros-choropleth-legend .choropleth-row {
+            display: flex; align-items: flex-start; gap: 8px;
+            margin-bottom: 5px; line-height: 1.35;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .bairros-choropleth-legend--export .choropleth-row {
+            margin-bottom: 8px; gap: 10px;
+        }
+        .bairros-choropleth-legend .choropleth-swatch {
+            width: 14px; height: 14px; border-radius: 3px;
+            border: 1px solid rgba(0,0,0,0.2); flex-shrink: 0; margin-top: 1px;
+        }
+        .bairros-choropleth-legend--export .choropleth-swatch {
+            width: 20px; height: 20px; margin-top: 2px;
+        }
+        .bairros-choropleth-legend--export .choropleth-dates {
+            display: block;
+            margin-top: 2px;
+            color: #475569;
+            font-size: 0.95em;
+            line-height: 1.3;
+        }
+        .bairros-choropleth-legend .choropleth-row-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .bairros-choropleth-legend .choropleth-name {
+            font-weight: 700;
+            line-height: 1.25;
+        }
+        .bairros-choropleth-legend--export .choropleth-row--compact {
+            margin-bottom: 8px;
+            gap: 10px;
+        }
+        .bairros-choropleth-legend--export .choropleth-priority {
+            color: #7c3aed;
+            font-weight: 900;
+        }
+        .bairros-choropleth-legend .choropleth-legend-intro--compact,
+        .bairros-choropleth-legend .choropleth-legend-campaign {
+            margin: 0 0 10px 0;
+            font-size: 0.9em;
+            color: #64748b;
+            line-height: 1.4;
+        }
+        .bairros-choropleth-legend--export .choropleth-legend-intro--compact,
+        .bairros-choropleth-legend--export .choropleth-legend-campaign {
+            font-size: 1em;
+        }
+        .bairros-choropleth-legend .choropleth-legend-campaign {
+            color: #334155;
+            font-weight: 600;
+        }
+        .bairros-choropleth-legend--export .bairros-choropleth-legend__body {
+            column-fill: balance;
+        }
+
+        .carto-legend {
+            position: absolute; bottom: 30px; right: 20px; z-index: 1000;
+            background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px);
+            border: 1px solid rgba(34, 197, 94, 0.3); padding: 14px;
+            border-radius: 10px; min-width: 260px; max-width: 340px; width: 288px; font-size: 13px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.8);
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        #legend-panel.legend-pdf-boost {
+            min-width: 340px !important;
+            width: 400px !important;
+            max-width: 440px !important;
+            padding: 18px 20px !important;
+            font-size: 15px !important;
+        }
+        #legend-panel.legend-pdf-boost span {
+            font-size: 12px !important;
+            line-height: 1.4 !important;
+        }
+        #legend-panel.legend-pdf-boost .legend-area-km2 {
+            font-size: 13px !important;
+        }
+        .legend-area-km2 { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+        .map-layers-panel {
+            position: absolute;
+            top: 92px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            border-radius: 10px;
+            min-width: 200px;
+            max-width: 260px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.75);
+            font-size: 12px;
+        }
+        .leaflet-control-scale-line {
+            font-size: 12px !important;
+            line-height: 1.35 !important;
+            padding: 5px 10px !important;
+            border: 2px solid rgba(34, 197, 94, 0.55) !important;
+            background: rgba(15, 23, 42, 0.95) !important;
+            color: #e2e8f0 !important;
+        }
+        .leaflet-control-scale { margin-bottom: 14px !important; margin-left: 12px !important; }
+        .leaflet-bar a {
+            width: 36px !important;
+            height: 36px !important;
+            line-height: 34px !important;
+            font-size: 22px !important;
+            font-weight: 700 !important;
+        }
+        .leaflet-bar { border: 1px solid rgba(148, 163, 184, 0.45) !important; }
+        .map-layers-panel label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 4px 2px;
+            border-radius: 4px;
+            color: #cbd5e1;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-size: 8px;
+        }
+        .map-layers-panel label:hover {
+            background: rgba(51, 65, 85, 0.4);
+            color: #f1f5f9;
+        }
+        .map-layers-panel input[type="checkbox"] {
+            accent-color: var(--aeroplan-green);
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+        .map-layers-panel-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            background: rgba(10, 13, 20, 0.9);
+            border: none;
+            border-radius: 10px 10px 0 0;
+            color: #94a3b8;
+            font-size: 9px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            cursor: pointer;
+        }
+        .map-layers-panel-btn:hover { color: var(--aeroplan-green); }
+        .map-layers-panel-body {
+            padding: 8px 12px 12px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .map-layers-panel-hr {
+            height: 1px;
+            background: rgba(255,255,255,0.08);
+            margin: 6px 0;
+        }
+        .map-layers-chevron { transition: transform 0.2s ease; }
+        .map-layers-panel--collapsed .map-layers-chevron { transform: rotate(180deg); }
+
+        .map-layers-panel-header {
+            display: flex;
+            align-items: stretch;
+        }
+        .map-floating-drag-handle {
+            width: 32px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: grab;
+            color: #64748b;
+            background: rgba(10, 13, 20, 0.95);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+        .map-floating-drag-handle:hover {
+            color: var(--aeroplan-green);
+            background: rgba(30, 41, 59, 0.6);
+        }
+        .map-floating-drag-handle:active { cursor: grabbing; }
+        .map-layers-panel-btn--with-handle {
+            border-radius: 0;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .aeroplan-header {
+            background: linear-gradient(90deg, #1e3a8a 0%, #002244 100%);
+            border-bottom: 2px solid var(--aeroplan-green);
+        }
+
+        .export-overlay {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(1, 4, 9, 0.98); z-index: 9999;
+            flex-direction: column; align-items: center; justify-content: center; color: white;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-aeroplan {
+            background-color: var(--aeroplan-blue);
+            border: 1px solid var(--aeroplan-green);
+            transition: all 0.2s;
+        }
+        .btn-aeroplan:hover:not(:disabled) {
+            background-color: #0056a3;
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+            transform: translateY(-1px);
+        }
+        
+        .btn-download {
+            background-color: rgba(30, 41, 59, 0.5); border: 1px solid #334155;
+            transition: all 0.2s;
+        }
+        .btn-download:hover:not(:disabled) { background-color: rgba(51, 65, 85, 0.8); border-color: var(--aeroplan-green); color: white; }
+        
+        .layer-toggle-btn { opacity: 0.6; filter: grayscale(1); }
+        .layer-toggle-btn.active { opacity: 1; filter: grayscale(0); border-color: var(--aeroplan-green); background-color: rgba(34, 197, 94, 0.1); }
+        .layer-toggle-btn.aoi-active { opacity: 1; filter: grayscale(0); border-color: #ec4899; background-color: rgba(236, 72, 153, 0.1); }
+        
+        .tool-btn.active-gcp { background-color: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #ef4444; }
+        .tool-btn.active-check { background-color: rgba(59, 130, 246, 0.2); border-color: #3b82f6; color: #3b82f6; }
+
+        .gcp-marker, .check-marker { cursor: grab; }
+        .gcp-marker { background-color: #ef4444; border: 2px solid white; border-radius: 50%; box-shadow: 0 0 5px rgba(0,0,0,0.5); width: 16px; height: 16px; }
+        .check-marker { background-color: #3b82f6; border: 2px solid white; border-radius: 0; box-shadow: 0 0 5px rgba(0,0,0,0.5); width: 16px; height: 16px; }
+        .leaflet-marker-draggable.gcp-marker,
+        .leaflet-marker-draggable.check-marker,
+        .gcp-marker.leaflet-drag-target,
+        .check-marker.leaflet-drag-target { cursor: grabbing; }
+        .gcp-marker--choro, .check-marker--choro { box-shadow: 0 1px 6px rgba(0,0,0,0.55); }
+        .gcp-marker--choro-export, .check-marker--choro-export { box-shadow: 0 2px 10px rgba(0,0,0,0.65); border-width: 2px; }
+        
+        input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+
+        /* Estilos do FlySafe Radar */
+        .flysafe-radar { position: relative; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; }
+        .flysafe-pulse { position: absolute; width: 100%; height: 100%; border-radius: 50%; animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+        .airport-icon { background: #010409; border: 2px solid #ef4444; color: #ef4444; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 0 10px rgba(239, 68, 68, 0.8); }
+    </style>
+</head>
+<body class="bg-[#010409] text-slate-100 font-sans h-screen flex flex-col overflow-hidden">
+
+    <!-- CABEÇALHO -->
+    <header class="aeroplan-header p-3 shadow-2xl z-[9999] shrink-0 relative">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <a href="#" class="flex items-center shrink-0 py-1" onclick="return false;" aria-label="AeroPlan">
+                    <img src="assets/logo.png" alt="AeroPlan" class="h-11 sm:h-12 w-auto max-h-[52px] max-w-[min(240px,55vw)] object-contain object-left drop-shadow-md" width="240" height="52" decoding="async" />
+                </a>
+                <div class="hidden md:block pl-4 border-l border-white/10">
+                    <h1 class="text-lg font-black italic tracking-tighter uppercase leading-none text-white flex items-center gap-2">
+                        <i data-lucide="plane-takeoff" size="16" class="text-aeroplan-green"></i> MÓDULO FOTOGRAMÉTRICO
+                    </h1>
+                    <p class="text-[9px] text-slate-400 font-bold tracking-widest uppercase italic mt-1">Planeamento de Produtividade & Clima</p>
+                </div>
+            </div>
+            
+            <div class="flex gap-2 flex-wrap justify-end">
+                <input type="file" id="aoi-upload" multiple accept=".geojson,.json,.kml,.kmz,.zip,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz" class="hidden">
+                <input type="file" id="bairros-folder-input" webkitdirectory directory multiple accept=".kml,.kmz" class="hidden">
+                <input type="file" id="bairros-multipolygon-input" multiple accept=".kml,.kmz" class="hidden">
+                <input type="file" id="bairros-dji-pilot2-input" accept=".kml,.kmz" class="hidden">
+                <button type="button" id="header-upload-btn" onclick="document.getElementById('aoi-upload').click()" class="bg-aeroplan-green hover:bg-[#16a34a] text-[#010409] px-5 py-2.5 rounded-lg text-[11px] font-black uppercase tracking-widest flex items-center gap-2 transition-all shadow-[0_0_15px_rgba(34,197,94,0.35)] hover:scale-105 border border-lime-300/40" title="Um polígono (KML, KMZ, GeoJSON ou ZIP) ou vários KML/KMZ em multiseleção (Ctrl+clique)">
+                    <i data-lucide="hexagon" size="16"></i> Selecionar polígono(s)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden relative">
+        <!-- PAINEL LATERAL -->
+        <aside class="w-full md:w-[480px] bg-[#070a0f] flex flex-col z-20 overflow-hidden shadow-[10px_0_30px_rgba(0,0,0,0.5)]">
+            
+            <div id="welcome-msg" class="flex-1 flex flex-col items-center justify-center p-8 text-center transition-opacity duration-300">
+                <i data-lucide="map" size="64" class="mb-6 text-slate-600"></i>
+                <h3 class="font-black text-lg tracking-widest uppercase italic mb-4 text-slate-300">Comece por aqui</h3>
+                <ol class="text-left text-[12px] leading-relaxed text-slate-400 mb-8 space-y-3 max-w-[320px]">
+                    <li><b class="text-aeroplan-green">1.</b> Carregue a área: KML, KMZ, GeoJSON ou ZIP/SHP.</li>
+                    <li><b class="text-aeroplan-green">2.</b> Confira espaço aéreo, clima e bases GNSS próximas.</li>
+                    <li><b class="text-aeroplan-green">3.</b> Exporte o relatório em PDF.</li>
+                    <li class="text-slate-500 text-[11px]">Dica: selecione vários KML/KMZ (Ctrl+clique) para planear vários voos na mesma cidade.</li>
+                </ol>
+                <button onclick="document.getElementById('aoi-upload').click()" class="w-full max-w-[280px] bg-slate-800 hover:bg-slate-700 text-slate-300 p-4 rounded-2xl text-[10px] font-black uppercase flex justify-center items-center gap-3 transition-all border border-slate-700">
+                    <i data-lucide="hexagon" size="16"></i> Selecionar polígono(s)
+                </button>
+            </div>
+
+            <div id="loading-state" class="hidden flex-1 p-8 flex flex-col justify-center items-center space-y-6">
+                <i data-lucide="cpu" size="48" class="animate-pulse text-aeroplan-green"></i>
+                <div class="w-full">
+                    <div class="flex justify-between items-end mb-2">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-aeroplan-green italic">Processando</span>
+                        <span id="progress-percent" class="text-xs font-mono text-slate-400">0%</span>
+                    </div>
+                    <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+                        <div id="progress-bar" class="h-full bg-aeroplan-green w-0 transition-all shadow-[0_0_10px_#22C55E]"></div>
+                    </div>
+                </div>
+                <p id="status-text" class="text-[9px] text-slate-400 font-mono uppercase tracking-widest text-center h-8"></p>
+            </div>
+
+            <div id="results-state" class="hidden flex-1 flex flex-col overflow-hidden animate-in fade-in duration-500 min-h-0">
+                <div class="p-4 border-b border-white/5 bg-gradient-to-b from-slate-900/80 to-transparent relative flex justify-between items-start shrink-0">
+                    <div>
+                        <h2 id="res-name" class="font-black text-xl text-white truncate uppercase tracking-tighter leading-none pr-10 max-w-[280px]">Área de Voo</h2>
+                        <p class="text-[9px] font-bold uppercase tracking-widest text-pink-400 mt-1">Polígono da área de voo</p>
+                    </div>
+                    <!-- Mini Indicador FlySafe -->
+                    <div class="flex flex-col items-end">
+                        <div class="flex items-center gap-1.5 bg-slate-800 border border-slate-600 px-2 py-1 rounded shadow-lg">
+                            <div class="flysafe-radar">
+                                <div id="flysafe-pulse" class="flysafe-pulse bg-green-500 opacity-75"></div>
+                                <i data-lucide="radar" size="10" id="flysafe-icon" class="text-green-500 z-10 relative"></i>
+                            </div>
+                            <span class="text-[8px] font-black uppercase tracking-widest text-slate-300">GeoZone</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex shrink-0 border-b border-white/10 bg-[#060810]">
+                    <button type="button" id="tab-btn-planeamento" onclick="showSideTab('planeamento')" class="flex-1 py-2.5 text-[9px] font-black uppercase tracking-widest transition-colors border-b-2 border-aeroplan-green text-white">Planeamento</button>
+                    <button type="button" id="tab-btn-clima" onclick="showSideTab('clima')" class="flex-1 py-2.5 text-[9px] font-black uppercase tracking-widest transition-colors border-b-2 border-transparent text-slate-500 hover:text-slate-300">Análise climática</button>
+                </div>
+
+                <div id="panel-planeamento" class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-4 min-h-0">
+                    
+                    <!-- FLYSAFE: SEGURANÇA AÉREA DJI -->
+                    <div id="flysafe-panel" class="bg-slate-800/50 p-3 rounded-xl border border-green-500/30 relative overflow-hidden transition-all duration-500">
+                        <div class="flex items-center gap-2 mb-1">
+                            <i data-lucide="shield-alert" size="14" id="flysafe-panel-icon" class="text-green-400"></i>
+                            <h4 class="text-[9px] font-black uppercase tracking-widest" id="flysafe-title" style="color: #4ade80;">Espaço Aéreo Livre</h4>
+                        </div>
+                        <p id="flysafe-desc" class="text-[9px] text-slate-400 leading-tight">Nenhuma restrição aeroportuária detetada no perímetro.</p>
+                    </div>
+
+                    <!-- RESUMO ESTATÍSTICO -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="p-3 bg-white/5 rounded-xl border border-white/10 flex items-center justify-between">
+                            <div>
+                                <p class="text-[8px] text-slate-500 font-black uppercase tracking-widest mb-0.5" id="stat-area-label">Área delimitada</p>
+                                <p class="text-xl font-black text-aeroplan-green leading-none"><span id="res-area-ha">0</span><span class="text-[9px] opacity-50 ml-1">ha</span></p>
+                                <p class="text-[9px] text-slate-500 font-mono mt-0.5"><span id="res-area">0</span> km²</p>
+                            </div>
+                            <i data-lucide="focus" class="opacity-20 text-aeroplan-green" size="24"></i>
+                        </div>
+                        <div class="p-3 bg-white/5 rounded-xl border border-white/10 flex items-center justify-between">
+                            <div>
+                                <p class="text-[8px] text-slate-500 font-black uppercase tracking-widest mb-0.5">GSD Estimado</p>
+                                <p class="text-xl font-black text-cyan-400 leading-none"><span id="flight-gsd">0</span><span class="text-[9px] opacity-50 ml-1">cm/px</span></p>
+                            </div>
+                            <i data-lucide="scan" class="opacity-20 text-cyan-400" size="24"></i>
+                        </div>
+                        <div class="p-3 bg-white/5 rounded-xl border border-white/10 flex items-center justify-between">
+                            <div>
+                                <p class="text-[8px] text-slate-500 font-black uppercase tracking-widest mb-0.5" id="stat-images-label">Total de Imagens</p>
+                                <p class="text-xl font-black text-purple-400 leading-none"><span id="flight-images">0</span></p>
+                            </div>
+                            <i data-lucide="image" class="opacity-20 text-purple-400" size="24"></i>
+                        </div>
+                        <div class="p-3 bg-white/5 rounded-xl border border-white/10 flex items-center justify-between" id="stat-lidar-card">
+                            <div>
+                                <p class="text-[8px] text-slate-500 font-black uppercase tracking-widest mb-0.5" id="stat-lidar-label">Pontos LiDAR</p>
+                                <p class="text-xl font-black text-emerald-400 leading-none"><span id="flight-lidar">0</span></p>
+                            </div>
+                            <i data-lucide="waves" class="opacity-20 text-emerald-400" size="24"></i>
+                        </div>
+                    </div>
+
+                    <div id="bairros-batch-panel" class="hidden bg-violet-950/30 p-3 rounded-xl border border-violet-500/30">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <h4 class="text-[9px] font-black uppercase text-violet-300 tracking-widest flex items-center gap-2">
+                                <i data-lucide="layers" size="14"></i> Lote municipal — bairros
+                            </h4>
+                            <span id="bairros-batch-meta" class="text-[8px] text-slate-500 font-mono uppercase"></span>
+                        </div>
+                        <p class="text-[9px] text-slate-500 mb-2 leading-snug">Configure <b class="text-blue-300">uma vez</b> altitude, overlaps, equipamento e data de início no painel abaixo. Depois clique em <b class="text-violet-300">Aplicar parâmetros a todos</b> — a mesma configuração replica em cada polígono. Renomeie as camadas na tabela. Escolha o <b class="text-violet-300">prioritário ★</b> (ordem por proximidade).</p>
+                        <button type="button" id="btn-bairros-split-multipolygon" onclick="splitBairrosMultipolygonParts()" disabled class="w-full mb-2 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest flex items-center justify-center gap-2 border border-indigo-500/45 bg-indigo-950/50 text-indigo-100 hover:bg-indigo-900/60 hover:border-indigo-400 transition-all disabled:opacity-40 disabled:cursor-not-allowed" title="Dividir MultiPolygon em bairros individuais">
+                            <i data-lucide="split" size="14"></i> Separar multipolígono em bairros
+                        </button>
+                        <button type="button" id="btn-bairros-split-dji-pilot2" onclick="splitBairrosDjiPilot2Polygons()" disabled class="w-full mb-2 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest flex items-center justify-center gap-2 border border-sky-500/45 bg-sky-950/45 text-sky-100 hover:bg-sky-900/55 hover:border-sky-400 transition-all disabled:opacity-40 disabled:cursor-not-allowed" title="Separar polígonos e escolher pasta ou ZIP para guardar KMZ DJI Pilot 2">
+                            <i data-lucide="drone" size="14"></i> Separar polígonos DJI Pilot 2
+                        </button>
+                        <p id="bairros-batch-sequence-line" class="hidden text-[8px] text-emerald-400/90 font-mono mb-2 leading-snug"></p>
+                        <div class="flex flex-wrap items-end gap-2 mb-2">
+                            <div class="flex-1 min-w-[160px]">
+                                <label class="block text-[8px] text-violet-400/90 font-bold uppercase mb-1">Bairro prioritário (início da sequência)</label>
+                                <select id="bairros-cascade-start" class="w-full bg-[#0a0d14] border border-violet-500/40 rounded p-1.5 text-[10px] text-white font-bold outline-none focus:border-violet-400"></select>
+                            </div>
+                            <button type="button" id="btn-bairros-calc-cascade" onclick="applyFlightParamsToAllPolygons()" class="shrink-0 px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest border border-violet-500/50 bg-violet-800/60 text-violet-100 hover:bg-violet-700 transition-all" title="Usa a configuração de voo actual e calcula malha, tempo e calendário para todos os polígonos">
+                                Aplicar parâmetros a todos
+                            </button>
+                            <button type="button" onclick="showBairrosCampaignMap()" class="shrink-0 px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest border border-sky-500/45 bg-sky-900/50 text-sky-100 hover:bg-sky-800 transition-all" title="Mapa com todos os polígonos, ordem de voo e nomes das camadas">
+                                Mapa campanha
+                            </button>
+                            <button type="button" onclick="resetBairrosCascadeFromFirst()" class="shrink-0 px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest border border-slate-600 bg-slate-800/80 text-slate-400 hover:text-slate-200 transition-all" title="Volta ao 1.º bairro e recalcula todos">
+                                Desde o 1.º
+                            </button>
+                        </div>
+                        <p id="bairros-batch-progress" class="hidden text-[9px] text-amber-300 font-mono mb-2"></p>
+                        <div class="overflow-x-auto max-h-36 custom-scrollbar">
+                            <table class="w-full text-[9px]">
+                                <thead>
+                                    <tr class="text-slate-500 uppercase tracking-wider border-b border-slate-800">
+                                        <th class="py-1 pr-1 text-center w-6">Ord.</th>
+                                        <th class="py-1 pr-2 text-left">Camada / polígono</th>
+                                        <th class="py-1 pr-2 text-left">Ficheiro</th>
+                                        <th class="py-1 pr-2 text-right">Área</th>
+                                        <th class="py-1 pr-2 text-right">Tempo</th>
+                                        <th class="py-1 pr-2 text-right">Dias</th>
+                                        <th class="py-1 pr-2 text-left">Cronograma</th>
+                                        <th class="py-1 text-right">Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bairros-batch-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-indigo-950/25 border border-indigo-500/25">
+                        <i data-lucide="cloud-sun" size="16" class="text-indigo-400 shrink-0"></i>
+                        <p class="text-[10px] text-slate-400 leading-snug flex-1 min-w-0">
+                            <span class="text-slate-200 font-bold">Clima e viabilidade</span> estão na aba
+                            <button type="button" onclick="showSideTab('clima')" class="text-sky-400 font-black uppercase underline decoration-sky-500/50 hover:text-sky-300">Análise climática</button>
+                            (período da campanha · CPTEC/INPE + janelas 08–12h / 13–15h quando disponível)
+                        </p>
+                    </div>
+
+                    <!-- Acesso rápido às configurações (detalhe na caixa de diálogo) -->
+                    <div class="bg-slate-800/50 p-3 rounded-xl border border-blue-500/30 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <h4 class="text-[9px] font-black uppercase text-blue-400 tracking-widest mb-1 flex items-center gap-2">
+                                <i data-lucide="settings-2" size="14"></i> Missão &amp; aquisição
+                            </h4>
+                            <p id="mission-config-teaser" class="text-[8px] text-slate-500 leading-snug truncate">120 m AGL · 11 m/s · RGB 70/75% · calcule a sequência para totais da campanha</p>
+                        </div>
+                        <button type="button" onclick="openMissionConfigDialog()" class="shrink-0 px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest border border-blue-500/50 bg-blue-900/40 text-blue-100 hover:bg-blue-800/60 transition-all">
+                            Configurar
+                        </button>
+                    </div>
+
+                    <!-- MÓDULO DE PRODUTIVIDADE E CRONOGRAMA -->
+                    <div class="bg-amber-900/10 p-4 rounded-xl border border-amber-500/20">
+                        <h4 class="text-[9px] font-black uppercase text-amber-500 tracking-widest mb-3 flex items-center gap-2 border-b border-amber-500/20 pb-2">
+                            <i data-lucide="calendar-clock" size="14"></i> Dinâmica de Voo & Produtividade
+                        </h4>
+                        
+                        <div class="mb-3">
+                            <label class="block text-[8px] text-amber-500/80 font-bold uppercase mb-1">Data de Início Prevista</label>
+                            <input type="date" id="flight-start-date" onchange="onCampaignStartDateChange()" class="w-full bg-[#0a0d14] border border-amber-500/30 rounded p-1.5 text-xs text-amber-400 focus:border-amber-500 outline-none font-bold uppercase">
+                        </div>
+
+                        <div class="flex justify-between text-center mb-3">
+                            <div class="flex flex-col">
+                                <span class="text-[8px] text-slate-400 uppercase font-bold">Extensão linear</span>
+                                <span id="flight-distance" class="text-sm font-black text-white">0 km</span>
+                            </div>
+                            <div class="flex flex-col border-l border-white/10 pl-4">
+                                <span class="text-[8px] text-slate-400 uppercase font-bold" title="Faixas + curvas + IMU (como no Pilot 2)">Missão (Pilot)</span>
+                                <span id="est-time" class="text-sm font-black text-white">0 h</span>
+                            </div>
+                            <div class="flex flex-col border-l border-white/10 pl-4">
+                                <span class="text-[8px] text-slate-400 uppercase font-bold">Qtd. voos</span>
+                                <span id="est-flights" class="text-sm font-black text-white">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Detalhamento de Tempo -->
+                        <div class="mt-2 text-[9px] text-slate-400 font-mono text-left bg-[#050b14] p-3 rounded-lg border border-slate-700 space-y-1">
+                            <div class="flex justify-between"><span>Tempo em faixa (cruzeiro):</span> <span id="det-linear" class="text-white">0 min</span></div>
+                            <div class="flex justify-between"><span>Curvas entre faixas (<span id="det-turns-count">0</span>):</span> <span id="det-turns" class="text-amber-400">0 min</span></div>
+                            <div class="flex justify-between"><span>Calibração IMU (missão):</span> <span id="det-imu" class="text-cyan-300">0 min</span></div>
+                            <div class="flex justify-between"><span>Pré-voo / decolagem por sortie:</span> <span id="det-preflight" class="text-slate-300">0 min</span></div>
+                            <div class="flex justify-between"><span>Troca de baterias (calendário):</span> <span id="det-swap" class="text-slate-300">0 min</span></div>
+                            <div class="flex justify-between"><span>Setup diário (base + payload):</span> <span id="det-setup" class="text-slate-300">0 min/dia</span></div>
+                        </div>
+
+                        <div class="bg-amber-500/10 rounded-lg p-2 text-center border border-amber-500/20 mt-3">
+                            <div class="text-[8px] text-amber-200 uppercase font-bold mb-1 tracking-widest">Período operacional — <span id="est-days-label">campanha</span> (<span id="est-days">0</span> dias)</div>
+                            <div id="schedule-text" class="text-xs font-black text-amber-400 tracking-wider leading-snug">Aguardando...</div>
+                        </div>
+                    </div>
+
+                    <!-- PONTOS DE CONTROLE (GCP) E RBMC -->
+                    <div class="bg-[#0a0d14] p-4 rounded-xl border border-slate-700">
+                        <div class="flex justify-between items-center mb-3 border-b border-slate-700 pb-2">
+                            <h4 class="text-[9px] font-black uppercase text-slate-300 tracking-widest flex items-center gap-2">
+                                <i data-lucide="map-pin" size="14"></i> Controlo de Solo
+                            </h4>
+                            <select id="area-profile" onchange="updateRecommendedPoints()" class="bg-slate-800 text-[9px] text-slate-300 p-1 border border-slate-600 rounded outline-none uppercase font-bold tracking-widest">
+                                <option value="plano">Área: Plano</option>
+                                <option value="ondulado">Área: Ondulado</option>
+                                <option value="montanhoso">Área: Montanhoso</option>
+                            </select>
+                        </div>
+
+                        <p id="campaign-points-hint" class="hidden text-[9px] text-sky-300/90 mb-2 leading-snug border border-sky-500/25 bg-sky-950/30 rounded-lg p-2">
+                            <b class="text-sky-200">Levantamento antecessor ao voo:</b> os pontos GCP e Check referem-se à <b>área total do projeto</b>, não ao bairro em edição. Distribua ou insira pontos antes ou durante o lote — mantêm-se em todos os bairros e nos PDFs.
+                        </p>
+                        <p id="campaign-area-line" class="hidden text-[8px] text-slate-500 font-mono mb-2"></p>
+
+                        <div class="grid grid-cols-3 gap-2 mb-3 bg-slate-800/30 p-2 rounded-lg border border-slate-700/50">
+                            <div>
+                                <label class="block text-[7px] text-slate-400 font-bold uppercase mb-1 text-center" title="Quantidade desejada de Pontos de Controlo">Qtd. GCPs</label>
+                                <input type="number" id="target-gcp" value="5" min="0" class="w-full bg-[#0a0d14] border border-slate-600 rounded p-1 text-xs text-white text-center focus:border-red-500 outline-none font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[7px] text-slate-400 font-bold uppercase mb-1 text-center" title="Quantidade desejada de Pontos de Verificação">Qtd. Checks</label>
+                                <input type="number" id="target-check" value="1" min="0" class="w-full bg-[#0a0d14] border border-slate-600 rounded p-1 text-xs text-white text-center focus:border-blue-500 outline-none font-bold">
+                            </div>
+                            <div class="flex items-end">
+                                <button onclick="autoSuggestGCPs()" class="w-full bg-slate-700 hover:bg-slate-600 text-white h-[24px] rounded text-[8px] font-bold uppercase transition-colors flex items-center justify-center gap-1 shadow-sm border border-slate-600" title="Distribuir pontos automaticamente">
+                                    <i data-lucide="wand-2" size="10"></i> Distribuir
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-2 mb-2">
+                            <button id="btn-tool-gcp" onclick="toggleTool('gcp')" class="tool-btn bg-slate-800/50 border border-slate-600 hover:border-red-400 text-slate-300 p-2 rounded-lg flex items-center justify-center gap-2 text-[9px] font-black uppercase tracking-widest transition-all">
+                                <div class="w-2.5 h-2.5 rounded-full bg-red-500 border border-white"></div> INSERIR GCP
+                            </button>
+                            <button id="btn-tool-check" onclick="toggleTool('check')" class="tool-btn bg-slate-800/50 border border-slate-600 hover:border-blue-400 text-slate-300 p-2 rounded-lg flex items-center justify-center gap-2 text-[9px] font-black uppercase tracking-widest transition-all">
+                                <div class="w-2.5 h-2.5 bg-blue-500 border border-white"></div> INSERIR CHECK
+                            </button>
+                        </div>
+                        <div class="flex justify-between text-[8px] text-slate-400 px-1 uppercase font-bold tracking-widest">
+                            <span id="gcp-count">0 Inseridos</span>
+                            <div class="flex gap-3">
+                                <button onclick="undoLastPoint()" class="text-slate-500 hover:text-amber-400 underline" title="Desfazer o último ponto inserido">Desfazer</button>
+                                <button onclick="clearPoints()" class="text-slate-500 hover:text-red-400 underline" title="Limpar todos os pontos">Limpar Todos</button>
+                            </div>
+                            <span id="check-count">0 Inseridos</span>
+                        </div>
+                        <p class="text-[8px] text-slate-500 mt-1.5 px-1 leading-snug">Arraste um GCP (vermelho) ou Check (azul) no mapa para o reposicionar. Fora da área de levantamento, o ponto volta ao limite.</p>
+
+                        <!-- Estações RBMC (NTRIP) + baseline ao centróide -->
+                        <div class="mt-4 bg-slate-900/60 p-2 rounded border border-slate-700/50 flex flex-col gap-2">
+                            <div class="flex items-center justify-center gap-2">
+                                <i data-lucide="satellite" size="12" class="text-aeroplan-green"></i>
+                                <span id="rbmc-count" class="text-[8px] font-bold uppercase text-slate-300 tracking-widest">A aguardar mountpoints NTRIP...</span>
+                            </div>
+                            <div id="rbmc-list-container" class="hidden flex-col gap-1 max-h-36 overflow-y-auto custom-scrollbar pr-1"></div>
+                            <details class="border-t border-slate-700/60 pt-1.5">
+                                <summary class="text-[8px] font-bold uppercase tracking-widest text-cyan-400/90 cursor-pointer select-none">API cobertura GEODNET (opcional)</summary>
+                                <p class="text-[7.5px] text-slate-500 mt-1 leading-snug">appId e appKey da conta enterprise. Consulta cobertura, qualidade no centróide, catálogo e, ao abrir o popup, uptime/satélites da base. Sem credenciais, usa-se a sourcetable NTRIP.</p>
+                                <div class="grid grid-cols-2 gap-1.5 mt-1.5">
+                                    <input type="text" id="geodnet-app-id" autocomplete="off" spellcheck="false" placeholder="appId" class="w-full bg-[#0a0d14] border border-slate-600 rounded p-1 text-[9px] text-white outline-none focus:border-cyan-400 font-mono">
+                                    <input type="password" id="geodnet-app-key" autocomplete="off" spellcheck="false" placeholder="appKey" class="w-full bg-[#0a0d14] border border-slate-600 rounded p-1 text-[9px] text-white outline-none focus:border-cyan-400 font-mono">
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <!-- MÓDULO EXPORTAÇÃO VETORIAL -->
+                    <div class="pt-2">
+                        <div class="flex justify-between items-center mb-2 border-b border-white/5 pb-2">
+                            <h4 class="text-[9px] font-black uppercase text-slate-500 tracking-widest flex items-center gap-2">
+                                <i data-lucide="download-cloud" size="12"></i> Extração Vetorial
+                            </h4>
+                            <div class="flex gap-3">
+                                <label class="text-[9px] font-bold text-slate-300 flex items-center gap-1.5 cursor-pointer">
+                                    <input type="radio" name="export_format" value="geojson" checked class="accent-aeroplan-green"> GeoJSON
+                                </label>
+                                <label class="text-[9px] font-bold text-slate-300 flex items-center gap-1.5 cursor-pointer">
+                                    <input type="radio" name="export_format" value="kml" class="accent-aeroplan-green"> KML
+                                </label>
+                                <label class="text-[9px] font-bold text-slate-300 flex items-center gap-1.5 cursor-pointer">
+                                    <input type="radio" name="export_format" value="kmz" class="accent-aeroplan-green"> KMZ
+                                </label>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button onclick="exportData('aoi')" class="btn-download p-2 rounded-lg flex flex-col items-center justify-center gap-1 group shadow-sm bg-pink-900/20 border-pink-500/30 hover:border-pink-500">
+                                <i data-lucide="focus" size="14" class="text-pink-400 group-hover:text-white transition-colors"></i> 
+                                <span class="text-[8px] font-bold uppercase tracking-widest text-pink-200 group-hover:text-white text-center leading-tight">Polígono<br>de voo</span>
+                            </button>
+                            <button onclick="exportData('flight')" class="btn-download p-2 rounded-lg flex flex-col items-center justify-center gap-1 group shadow-sm bg-blue-900/20 border-blue-500/30 hover:border-blue-500">
+                                <i data-lucide="plane" size="14" class="text-blue-400 group-hover:text-white transition-colors"></i> 
+                                <span class="text-[8px] font-bold uppercase tracking-widest text-blue-200 group-hover:text-white text-center leading-tight">Malha<br>de voo</span>
+                            </button>
+                            <button type="button" onclick="exportData('points')" class="btn-download p-2 rounded-lg flex flex-col items-center justify-center gap-1 group shadow-sm bg-red-900/20 border-red-500/35 hover:border-red-400" title="Pontos de controlo (GCP) e de verificação (Check)">
+                                <i data-lucide="map-pin" size="14" class="text-red-400 group-hover:text-white transition-colors"></i>
+                                <span class="text-[8px] font-bold uppercase tracking-widest text-red-200 group-hover:text-white text-center leading-tight">GCP &amp;<br>Check</span>
+                            </button>
+                            <button onclick="exportData('flysafe')" class="btn-download p-2 rounded-lg flex flex-col items-center justify-center gap-1 group shadow-sm bg-orange-900/20 border-orange-500/30 hover:border-orange-500">
+                                <i data-lucide="shield-alert" size="14" class="text-orange-400 group-hover:text-white transition-colors"></i> 
+                                <span class="text-[8px] font-bold uppercase tracking-widest text-orange-200 group-hover:text-white text-center leading-tight">Cones<br>Risco</span>
+                            </button>
+                            <button type="button" onclick="exportGpkgAeroPlan()" class="btn-download col-span-2 p-2.5 rounded-lg flex flex-row items-center justify-center gap-2 group shadow-sm bg-emerald-950/40 border-emerald-600/40 hover:border-aeroplan-green mt-1">
+                                <i data-lucide="database" size="16" class="text-aeroplan-green group-hover:text-white transition-colors shrink-0"></i>
+                                <span class="text-[8px] font-black uppercase tracking-widest text-emerald-200 group-hover:text-white text-left leading-tight">GeoPackage (.gpkg) — projeto completo para SIG<br><span class="text-[7px] font-bold text-slate-500 normal-case tracking-normal">AOI, malha, GCP/check, cones que intersectam, sobreposição, RBMC, baselines, GeoZone, quantitativos</span></span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="panel-clima" class="hidden flex-1 flex flex-col min-h-0 overflow-hidden bg-[#050810]">
+                    <div class="p-3 border-b border-white/10 space-y-3 shrink-0 bg-slate-900/50">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-xs font-black uppercase tracking-widest text-sky-400 flex items-center gap-2">
+                                <i data-lucide="bar-chart-3" size="16"></i> Análise climática
+                            </h3>
+                            <button type="button" onclick="refreshClimateFromCentroid()" class="text-[10px] px-3 py-2 rounded-lg bg-sky-900/50 border border-sky-500/40 text-sky-100 font-black uppercase tracking-widest hover:bg-sky-800/50 transition-colors">Atualizar dados</button>
+                        </div>
+                        <p id="clima-campanha-linha" class="text-[10px] text-slate-300 leading-relaxed font-medium"></p>
+                        <div class="bg-[#050b14] p-3 rounded-xl border border-indigo-500/35 relative">
+                            <div class="absolute top-0 right-0 w-1 h-full bg-indigo-500/80 rounded-r-xl"></div>
+                            <div class="flex flex-wrap justify-between items-start gap-2 mb-3 border-b border-indigo-500/20 pb-2">
+                                <div class="flex flex-col min-w-0">
+                                    <h4 class="text-[10px] font-black uppercase text-indigo-300 tracking-widest flex items-center gap-2">
+                                        <i data-lucide="cloud-sun" size="16"></i> Viabilidade climática (campanha)
+                                    </h4>
+                                    <span id="weather-source" class="text-[8px] text-indigo-400/90 font-bold uppercase mt-1 leading-snug">🛰️ Multi-fonte…</span>
+                                </div>
+                                <div class="flex flex-col items-end gap-1 shrink-0">
+                                    <span id="weather-status" class="text-[10px] font-black text-slate-500 uppercase tracking-widest px-2 py-1 rounded border border-slate-700 bg-slate-800">A Carregar...</span>
+                                    <span id="inpe-condition" class="text-[9px] text-yellow-300 font-bold uppercase tracking-widest hidden bg-yellow-900/30 px-1.5 py-0.5 rounded border border-yellow-500/30"></span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center mb-3">
+                                <div class="bg-indigo-900/25 rounded-lg p-2.5 border border-indigo-500/15">
+                                    <i data-lucide="thermometer-sun" size="16" class="mx-auto text-amber-400 mb-1"></i>
+                                    <div class="text-sm font-black text-white leading-none" id="wx-temp">--°C</div>
+                                    <div class="text-[9px] text-slate-400 uppercase tracking-widest mt-1">T. média período</div>
+                                </div>
+                                <div class="bg-indigo-900/25 rounded-lg p-2.5 border border-indigo-500/15" id="wx-rain-box">
+                                    <i data-lucide="cloud-rain" size="16" class="mx-auto text-cyan-400 mb-1"></i>
+                                    <div class="text-sm font-black text-white leading-none" id="wx-rain">--%</div>
+                                    <div class="text-[9px] text-slate-400 uppercase tracking-widest mt-1">Prob. chuva máx.</div>
+                                </div>
+                                <div class="bg-indigo-900/25 rounded-lg p-2.5 border border-indigo-500/15">
+                                    <i data-lucide="wind" size="16" class="mx-auto text-blue-300 mb-1"></i>
+                                    <div class="text-sm font-black text-white leading-none" id="wx-wind">--</div>
+                                    <div class="text-[9px] text-slate-400 uppercase tracking-widest mt-1">Vento máx.</div>
+                                </div>
+                                <div class="bg-indigo-900/25 rounded-lg p-2.5 border border-indigo-500/15" id="wx-gust-box">
+                                    <i data-lucide="tornado" size="16" class="mx-auto text-red-400 mb-1"></i>
+                                    <div class="text-sm font-black text-white leading-none" id="wx-gust">--</div>
+                                    <div class="text-[9px] text-slate-400 uppercase tracking-widest mt-1">Rajada máx.</div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[9px] uppercase font-bold text-slate-400 mb-1">
+                                    <span>Score de risco (período da campanha)</span>
+                                    <span id="wx-score-val">0/100</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden border border-slate-700 flex">
+                                    <div id="wx-score-bar" class="h-full w-0 transition-all duration-1000"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <p id="clima-refresh-status" class="text-[9px] text-slate-500 font-mono"></p>
+                        <div id="clima-fontes-status" class="flex flex-wrap gap-1.5"></div>
+                        <p id="clima-meta-loc" class="text-[10px] text-slate-400 leading-snug"></p>
+                    </div>
+                    <div class="flex-1 overflow-y-auto custom-scrollbar min-h-0 p-3">
+                        <h4 class="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2 px-0.5">Detalhe dia a dia (alinhado à campanha)</h4>
+                        <div class="overflow-x-auto rounded-lg border border-slate-800">
+                            <table class="w-full text-left border-collapse min-w-[760px]">
+                                <thead>
+                                    <tr class="bg-slate-900/90 text-[9px] uppercase tracking-wider text-slate-400 border-b border-slate-800 font-bold">
+                                        <th class="p-2.5 sticky left-0 bg-slate-900 z-[1]">Data</th>
+                                        <th class="p-2.5">WMO</th>
+                                        <th class="p-2.5">T min–max</th>
+                                        <th class="p-2.5">Chuva %</th>
+                                        <th class="p-2.5">mm / h</th>
+                                        <th class="p-2.5">Nuv. %</th>
+                                        <th class="p-2.5">HR %</th>
+                                        <th class="p-2.5">UV</th>
+                                        <th class="p-2.5">Sol</th>
+                                        <th class="p-2.5">Vento</th>
+                                        <th class="p-2.5">Raj.</th>
+                                        <th class="p-2.5">ECMWF</th>
+                                        <th class="p-2.5">MET Nor.</th>
+                                        <th class="p-2.5">Janela voo</th>
+                                        <th class="p-2.5">CPTEC/INPE</th>
+                                        <th class="p-2.5">Síntese</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="clima-detail-tbody" class="text-slate-200"></tbody>
+                            </table>
+                        </div>
+                        <p id="clima-footnote" class="text-[9px] text-slate-500 mt-3 px-1 leading-relaxed"></p>
+                        <button type="button" onclick="exportClimatePDF()" class="mt-4 w-full py-3 rounded-xl text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 border border-sky-500/50 bg-sky-950/50 text-sky-100 hover:bg-sky-900/60 hover:border-sky-400 transition-all shadow-lg" title="PDF A4 só com previsão meteorológica deste planeamento (sem mapa)">
+                            <i data-lucide="cloud-rain" size="16" class="text-sky-400"></i> Exportar PDF climático
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Exportação do lote municipal (fixo no fundo do painel) -->
+                <div id="bairros-batch-exports" class="hidden shrink-0 border-t border-violet-500/35 bg-[#0a0d14] p-3 space-y-2 shadow-[0_-12px_28px_rgba(0,0,0,0.55)] z-20">
+                    <p class="text-[8px] font-black uppercase tracking-widest text-violet-300 flex items-center gap-2">
+                        <i data-lucide="download" size="12"></i> Exportar lote de bairros
+                    </p>
+                    <button type="button" id="btn-export-bairros-pdfs" onclick="exportBairrosPdfsZip()" disabled class="w-full py-2.5 rounded-lg text-[9px] font-black uppercase tracking-widest flex items-center justify-center gap-2 border border-violet-500/50 bg-violet-900/50 text-violet-100 hover:bg-violet-800 hover:border-violet-400 transition-all disabled:opacity-45 disabled:cursor-not-allowed" title="ZIP com PDF por bairro (01_, 02_, …) — calcule a sequência antes">
+                        <i data-lucide="file-stack" size="14"></i> ZIP — PDFs por bairro
+                    </button>
+                    <button type="button" id="btn-export-bairros-pdf-unico" onclick="exportBairrosSingleCombinedPdf()" disabled class="w-full py-2.5 rounded-lg text-[9px] font-black uppercase tracking-widest flex items-center justify-center gap-2 border border-emerald-500/50 bg-emerald-900/45 text-emerald-100 hover:bg-emerald-800 hover:border-emerald-400 transition-all disabled:opacity-45 disabled:cursor-not-allowed" title="Um PDF com índice e plano de cada bairro">
+                        <i data-lucide="file-text" size="14"></i> PDF único — todos os bairros
+                    </button>
+                    <button type="button" id="btn-export-bairros-choropleth" onclick="exportBairrosChoroplethMapImage()" disabled class="w-full py-2.5 rounded-lg text-[9px] font-black uppercase tracking-widest flex items-center justify-center gap-2 border border-sky-500/50 bg-sky-900/45 text-sky-100 hover:bg-sky-800 hover:border-sky-400 transition-all disabled:opacity-45 disabled:cursor-not-allowed" title="Mapa coroplético com ordem e legenda (PNG)">
+                        <i data-lucide="map" size="14"></i> Mapa coroplético (PNG)
+                    </button>
+                    <button type="button" id="btn-export-bairros-dji-kml" onclick="exportBairrosDjiPilot2KmlZip()" disabled class="w-full py-2.5 rounded-lg text-[9px] font-black uppercase tracking-widest flex items-center justify-center gap-2 border border-cyan-500/50 bg-cyan-950/40 text-cyan-100 hover:bg-cyan-900/50 hover:border-cyan-400 transition-all disabled:opacity-45 disabled:cursor-not-allowed" title="ZIP com pastas kmz/ (WPML Pilot 2) e kml/ (importação clássica) — um ficheiro por bairro">
+                        <i data-lucide="drone" size="14"></i> ZIP — DJI Pilot 2 (KMZ+KML)
+                    </button>
+                    <p id="bairros-export-hint" class="text-[8px] text-slate-500 leading-snug m-0">Carregue os KML dos bairros para activar. PDFs: use «Calcular a partir daqui». PNG: disponível após prévia no mapa.</p>
+                </div>
+
+                <!-- IMPRESSÃO -->
+                <div class="p-4 bg-[#0a0d14] border-t border-white/5 shrink-0 z-10 shadow-[0_-10px_20px_rgba(0,0,0,0.5)] space-y-2">
+                    <button onclick="exportPDF()" class="w-full btn-aeroplan py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-3 shadow-xl text-white hover:scale-[1.02] active:scale-[0.98] transition-all">
+                        <i data-lucide="printer" size="16" class="text-aeroplan-green"></i> Relatório de Planeamento
+                    </button>
+                    <button type="button" onclick="exportClimatePDF()" class="w-full py-3 rounded-xl text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 border border-sky-500/45 bg-sky-950/40 text-sky-100 hover:bg-sky-900/55 hover:border-sky-400 transition-all" title="PDF A4 apenas com análise climática (sem mapa nem malha)">
+                        <i data-lucide="cloud-rain" size="16" class="text-sky-400"></i> PDF só climático
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ZONA DO MAPA -->
+        <main class="map-frame" id="capture-zone">
+            <div id="map" class="flex-1"></div>
+            
+            <button onclick="centerMap()" class="absolute top-[80px] left-[10px] z-[1000] bg-[#0a0d14] p-2 rounded-md border-2 border-slate-500/50 hover:bg-slate-800 hover:border-aeroplan-green text-slate-300 hover:text-white transition-all shadow-[0_4px_15px_rgba(0,0,0,0.5)]" title="Centrar na Área de Voo">
+                <i data-lucide="crosshair" size="18"></i>
+            </button>
+
+            <div id="map-layers-panel" class="map-layers-panel overflow-hidden">
+                <div class="map-layers-panel-header">
+                    <div id="map-layers-drag-handle" class="map-floating-drag-handle" role="button" tabindex="0" title="Arrastar painel (posicionar para captura do relatório)" aria-label="Arrastar painel de camadas">
+                        <i data-lucide="grip-vertical" size="14"></i>
+                    </div>
+                    <button type="button" id="map-layers-panel-btn" class="map-layers-panel-btn map-layers-panel-btn--with-handle" aria-expanded="true" title="Mostrar ou ocultar lista de camadas">
+                        <span class="flex items-center gap-2 min-w-0">
+                            <i data-lucide="layers" size="14" class="text-aeroplan-green shrink-0"></i>
+                            <span class="truncate">Camadas do mapa</span>
+                        </span>
+                        <i data-lucide="chevron-up" size="16" class="map-layers-chevron opacity-60 shrink-0"></i>
+                    </button>
+                </div>
+                <div id="map-layers-panel-body" class="map-layers-panel-body">
+                    <label title="Satélite Google (alta resolução) com Esri em reserva">
+                        <input type="checkbox" id="layer-toggle-imagery" checked>
+                        Imagem base (satélite)
+                    </label>
+                    <label title="Topónimos (CARTO / OSM)">
+                        <input type="checkbox" id="layer-toggle-labels" checked>
+                        Etiquetas / nomes
+                    </label>
+                    <div class="map-layers-panel-hr"></div>
+                    <label title="Polígono da área de voo">
+                        <input type="checkbox" id="layer-toggle-aoi" checked>
+                        Área de voo
+                    </label>
+                    <label title="GCP e pontos de verificação">
+                        <input type="checkbox" id="layer-toggle-points" checked>
+                        Pontos GCP / Check
+                    </label>
+                    <label title="GeoZone DJI, cones e aeródromos">
+                        <input type="checkbox" id="layer-toggle-airspace" checked>
+                        Espaço aéreo (DJI / cones)
+                    </label>
+                    <label title="Interseção cone × polígono">
+                        <input type="checkbox" id="layer-toggle-cone-overlap" checked>
+                        Sobreposição cone × AOI
+                    </label>
+                    <label title="Estações NTRIP e baselines">
+                        <input type="checkbox" id="layer-toggle-rbmc" checked>
+                        NTRIP (RBMC / GEODNET / Geo+)
+                    </label>
+                </div>
+            </div>
+
+            <div id="mission-config-legend" class="mission-config-legend hidden" aria-hidden="true">
+                <div class="mission-config-legend__header">
+                    <div id="mission-config-legend-drag-handle" class="map-floating-drag-handle" role="button" tabindex="0" title="Arrastar legenda de configuração de voo" aria-label="Arrastar legenda de configuração de voo">
+                        <i data-lucide="grip-vertical" size="14"></i>
+                    </div>
+                    <h5 class="mission-config-legend__title">Configuração de voo</h5>
+                </div>
+                <div class="mission-config-legend__body">
+                    <p id="mission-legend-profile" class="mission-config-legend__profile">—</p>
+                    <div class="mission-config-legend__section">Parâmetros</div>
+                    <div class="mission-config-legend__row">
+                        <span class="mission-config-legend__label">Altitude</span>
+                        <span id="mission-legend-altitude" class="mission-config-legend__value">—</span>
+                    </div>
+                    <div class="mission-config-legend__row">
+                        <span class="mission-config-legend__label">Velocidade</span>
+                        <span id="mission-legend-speed" class="mission-config-legend__value">—</span>
+                    </div>
+                    <div class="mission-config-legend__row">
+                        <span class="mission-config-legend__label">RGB front / lat</span>
+                        <span id="mission-legend-rgb" class="mission-config-legend__value">—</span>
+                    </div>
+                    <div id="mission-legend-lidar-row" class="mission-config-legend__row">
+                        <span class="mission-config-legend__label">LiDAR lateral</span>
+                        <span id="mission-legend-lidar" class="mission-config-legend__value">—</span>
+                    </div>
+                    <div class="mission-config-legend__row">
+                        <span class="mission-config-legend__label">GSD estimado</span>
+                        <span id="mission-legend-gsd" class="mission-config-legend__value">—</span>
+                    </div>
+                    <div class="mission-config-legend__section">Estimativas · campanha</div>
+                    <div class="mission-config-legend__row">
+                        <span class="mission-config-legend__label">Área total</span>
+                        <span id="mission-legend-area" class="mission-config-legend__value mission-config-legend__value--accent">—</span>
+                    </div>
+                    <div class="mission-config-legend__row">
+                        <span class="mission-config-legend__label">Polígonos</span>
+                        <span id="mission-legend-polygons" class="mission-config-legend__value">—</span>
+                    </div>
+                    <div class="mission-config-legend__row">
+                        <span class="mission-config-legend__label">Tempo total</span>
+                        <span id="mission-legend-time" class="mission-config-legend__value mission-config-legend__value--accent">—</span>
+                    </div>
+                    <div class="mission-config-legend__row">
+                        <span class="mission-config-legend__label">Fotos</span>
+                        <span id="mission-legend-images" class="mission-config-legend__value mission-config-legend__value--purple">—</span>
+                    </div>
+                    <div id="mission-legend-lidar-pts-row" class="mission-config-legend__row">
+                        <span class="mission-config-legend__label">Pontos LiDAR</span>
+                        <span id="mission-legend-lidar-pts" class="mission-config-legend__value mission-config-legend__value--cyan">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bairros-choropleth-legend" class="bairros-choropleth-legend hidden" aria-hidden="true">
+                <div class="bairros-choropleth-legend__header">
+                    <div id="bairros-choropleth-legend-drag-handle" class="map-floating-drag-handle" role="button" tabindex="0" title="Arrastar legenda de bairros" aria-label="Arrastar legenda de bairros">
+                        <i data-lucide="grip-vertical" size="14"></i>
+                    </div>
+                    <h5 class="bairros-choropleth-legend__title">Ordem de voo · bairros</h5>
+                </div>
+                <div id="bairros-choropleth-legend-body" class="bairros-choropleth-legend__body"></div>
+            </div>
+
+            <div class="north-arrow shadow-2xl">
+                <svg width="28" height="28" viewBox="0 0 100 100">
+                    <path d="M50 2 L95 90 L50 75 L5 90 Z" fill="#1e3a8a" />
+                    <path d="M50 2 L50 75 L5 90 Z" fill="#003366" />
+                    <text x="50" y="32" text-anchor="middle" fill="#22C55E" font-size="20" font-weight="black">N</text>
+                </svg>
+            </div>
+
+            <div id="legend-panel" class="carto-legend">
+                <div class="flex items-center gap-2 mb-3 border-b border-white/10 pb-2">
+                    <div id="legend-panel-drag-handle" class="map-floating-drag-handle rounded-md w-9 h-9 shrink-0 border border-white/10" role="button" tabindex="0" title="Arrastar legenda (posicionar para captura do relatório)" aria-label="Arrastar legenda">
+                        <i data-lucide="grip-vertical" size="14"></i>
+                    </div>
+                    <span class="flex-1 text-center text-[11px] font-black text-slate-400 uppercase tracking-widest italic">Legenda Operacional</span>
+                    <div class="w-9 h-9 shrink-0" aria-hidden="true"></div>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3">
+                        <div class="w-5 h-3 bg-[#ec4899]/20 border border-pink-500 border-dashed rounded-sm shrink-0 mt-0.5"></div>
+                        <div class="flex flex-col gap-0.5 min-w-0">
+                            <span class="text-slate-300 font-bold uppercase tracking-widest text-[10px] leading-tight">Área de voo delimitada</span>
+                            <span id="legend-area-flight-km2" class="legend-area-km2 text-[9px] font-mono text-pink-300/90 font-bold">—</span>
+                        </div>
+                    </div>
+                    <div id="legend-row-campaign" class="hidden flex items-start gap-3">
+                        <div class="w-5 h-3 bg-sky-400/15 border border-sky-400 border-dashed rounded-sm shrink-0 mt-0.5"></div>
+                        <div class="flex flex-col gap-0.5 min-w-0">
+                            <span class="text-slate-300 font-bold uppercase tracking-widest text-[10px] leading-tight">Área total levantamento (GCP)</span>
+                            <span id="legend-campaign-km2" class="legend-area-km2 text-[9px] font-mono text-sky-300/90 font-bold">—</span>
+                        </div>
+                    </div>
+                    
+                    <!-- DJI FLYSAFE ZONES LEGEND -->
+                    <div class="flex items-center gap-3 pt-1 border-t border-white/10">
+                        <div class="w-4 h-3 bg-red-500/30 border border-red-500 rounded-sm"></div>
+                        <span class="text-slate-300 font-bold uppercase tracking-widest text-[10px]">Zona Restrita</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-3 bg-blue-500/20 border border-blue-500 rounded-sm"></div>
+                        <span class="text-slate-300 font-bold uppercase tracking-widest text-[10px]">Zon. Autorização</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-3 bg-slate-500/30 border border-slate-500 rounded-sm"></div>
+                        <span class="text-slate-300 font-bold uppercase tracking-widest text-[10px]">Zon. de Altitude</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-3 bg-orange-500/20 border border-orange-500 rounded-sm"></div>
+                        <span class="text-slate-300 font-bold uppercase tracking-widest text-[10px]">Adv. Aprimorada</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-3 bg-yellow-400/20 border border-yellow-400 rounded-sm"></div>
+                        <span class="text-slate-300 font-bold uppercase tracking-widest text-[10px]">Zon. de Advertência</span>
+                    </div>
+                    
+                    <div id="legend-control-points-block" class="hidden space-y-2 pt-1 border-t border-white/10">
+                        <div id="legend-row-gcp" class="hidden flex items-center gap-3 w-full">
+                            <div class="w-3 h-3 rounded-full bg-red-500 border border-white ml-1 shrink-0"></div>
+                            <span class="text-slate-300 font-bold uppercase tracking-widest text-[10px] min-w-0">GCP (Solo)</span>
+                            <span id="legend-gcp-count" class="text-[9px] font-mono text-slate-400 font-bold tabular-nums shrink-0 ml-auto"></span>
+                        </div>
+                        <div id="legend-row-check" class="hidden flex items-center gap-3 w-full">
+                            <div class="w-3 h-3 bg-blue-500 border border-white ml-1 shrink-0 rounded-sm"></div>
+                            <span class="text-slate-300 font-bold uppercase tracking-widest text-[10px] min-w-0">Ponto de verificação (Check)</span>
+                            <span id="legend-check-count" class="text-[9px] font-mono text-slate-400 font-bold tabular-nums shrink-0 ml-auto"></span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-3 h-3 rounded-full bg-transparent border-[1.5px] border-aeroplan-green flex items-center justify-center ml-1"><div class="w-1 h-1 bg-aeroplan-green rounded-full"></div></div>
+                        <span class="text-slate-300 font-bold uppercase tracking-widest text-[10px]">Estação NTRIP (RBMC · GEODNET · Geo+, ≤50 km)</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-5 h-3 rounded-sm border-2 border-amber-400 ml-0.5 shrink-0 mt-0.5" style="background: rgba(251,191,36,0.42);"></div>
+                        <div class="flex flex-col gap-0.5 min-w-0">
+                            <span class="text-slate-300 font-bold uppercase tracking-widest text-[10px] leading-tight">Sobreposição cone × área de voo</span>
+                            <span id="legend-area-overlap-km2" class="legend-area-km2 text-[9px] font-mono text-amber-200/90 font-bold">—</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-3 h-3 rounded-full bg-pink-500/40 border border-pink-400 ml-1"></div>
+                        <span class="text-slate-300 font-bold uppercase tracking-widest text-[10px]">Centróide do polígono (baseline)</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-0 border-t-2 border-dashed border-[#22C55E] ml-0.5"></div>
+                        <span class="text-slate-300 font-bold uppercase tracking-widest text-[10px]">Baseline (NTRIP ≤50 km ↔ centróide)</span>
+                    </div>
+                </div>
+                
+                <div id="rbmc-legend-list" class="hidden mt-2 pt-2 border-t border-white/10 max-h-[120px] overflow-y-auto custom-scrollbar space-y-1">
+                    <!-- Lista dinâmica de RBMC -->
+                </div>
+
+                <div class="mt-3 pt-2 border-t border-white/10 font-mono text-[10px] text-slate-300 flex flex-col gap-1">
+                    <span id="coord-utm" class="text-aeroplan-green/90 font-semibold">E — · N — · UTM (SIRGAS2000)</span>
+                    <div class="flex justify-between w-full">
+                        <span id="coord-lat">0.0000°</span>
+                        <span id="coord-lng">0.0000°</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Configurações da missão (parâmetros + totais da campanha) -->
+    <div id="mission-config-modal" class="mission-config-modal hidden" aria-hidden="true">
+        <div class="mission-config-panel" role="dialog" aria-labelledby="mission-config-title" aria-modal="true">
+            <h3 id="mission-config-title">Configurações da missão</h3>
+            <p class="mission-config-sub">Parâmetros de aquisição e estimativas consolidadas de todos os polígonos. O mapa mostra apenas camadas informativas (sem malha de faixas).</p>
+
+            <div class="mission-config-summary">
+                <div class="summary-item summary-span-2">
+                    <span class="summary-label">Tempo total estimado (todos os polígonos)</span>
+                    <span id="mission-summary-time" class="summary-value summary-value--green">—</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Fotos estimadas</span>
+                    <span id="mission-summary-images" class="summary-value summary-value--purple">—</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Pontos LiDAR</span>
+                    <span id="mission-summary-lidar" class="summary-value summary-value--cyan">—</span>
+                </div>
+                <div class="summary-item summary-span-2">
+                    <span class="summary-label">Polígonos na campanha</span>
+                    <span id="mission-summary-polygons" class="summary-value">—</span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="block text-[8px] text-slate-400 font-bold uppercase mb-1">Perfil do equipamento</label>
+                <select id="drone-profile" onchange="updateDroneProfile()" class="w-full bg-[#0a0d14] border border-slate-600 rounded p-2 text-xs text-white outline-none focus:border-blue-500 font-bold">
+                    <option value="m400_l3">Matrice 400 + Zenmuse L3 (12K RGB · LiDAR 350 kHz hexadeca · AGL)</option>
+                    <option value="m3e">Mavic 3E (Wide 4/3 CMOS · 20 MP · 24 mm eq.)</option>
+                </select>
+            </div>
+            <p id="equipment-profile-hint" class="text-[8px] text-slate-500 mb-3 leading-snug">Calibrado vs Pilot 2 Vitória (6 setores, compromisso): <b class="text-slate-400">120 m AGL</b> · LiDAR 60% · RGB 75%/70% · 11 m/s · margem 10 m</p>
+
+            <div class="grid grid-cols-2 gap-2 mb-2">
+                <div>
+                    <label class="block text-[8px] text-slate-400 font-bold uppercase mb-1">Altitude (m)</label>
+                    <input type="number" id="flight-alt" value="120" onchange="recalculateFlight()" class="w-full bg-[#0a0d14] border border-slate-600 rounded p-1.5 text-xs text-white text-center focus:border-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-[8px] text-slate-400 font-bold uppercase mb-1">Tipo de altitude</label>
+                    <select id="flight-alt-mode" onchange="recalculateFlight()" class="w-full bg-[#0a0d14] border border-slate-600 rounded p-1.5 text-xs text-white outline-none focus:border-blue-500 font-bold">
+                        <option value="AGL" selected>AGL — relativa ao solo</option>
+                        <option value="AMSL">AMSL — acima do nível médio do mar</option>
+                        <option value="RELATIVE">Relativa ao ponto de descolagem</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mb-2">
+                <div>
+                    <label class="block text-[8px] text-slate-400 font-bold uppercase mb-1">RGB frontal (%)</label>
+                    <input type="number" id="flight-front" value="70" onchange="recalculateFlight()" class="w-full bg-[#0a0d14] border border-slate-600 rounded p-1.5 text-xs text-white text-center focus:border-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-[8px] text-slate-400 font-bold uppercase mb-1">RGB lateral (%)</label>
+                    <input type="number" id="flight-lat" value="75" onchange="recalculateFlight()" class="w-full bg-[#0a0d14] border border-slate-600 rounded p-1.5 text-xs text-white text-center focus:border-blue-500 outline-none">
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mb-2">
+                <div id="mission-lidar-overlap-wrap">
+                    <label class="block text-[8px] text-slate-400 font-bold uppercase mb-1">LiDAR lateral (%)</label>
+                    <input type="number" id="flight-lidar-side" value="60" onchange="recalculateFlight()" class="w-full bg-[#0a0d14] border border-cyan-700/60 rounded p-1.5 text-xs text-cyan-100 text-center focus:border-cyan-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-[8px] text-slate-400 font-bold uppercase mb-1">Velocidade de voo (m/s)</label>
+                    <input type="number" id="drone-speed" value="11" onchange="recalculateFlight()" class="w-full bg-[#0a0d14] border border-slate-600 rounded p-1.5 text-xs text-white text-center focus:border-amber-500 outline-none">
+                </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mb-2">
+                <div>
+                    <label class="block text-[8px] text-slate-400 font-bold uppercase mb-1">Margem (m)</label>
+                    <input type="number" id="flight-margin" value="10" onchange="recalculateFlight()" class="w-full bg-[#0a0d14] border border-slate-600 rounded p-1.5 text-xs text-white text-center focus:border-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-[8px] text-slate-400 font-bold uppercase mb-1">Rumo (°)</label>
+                    <input type="number" id="flight-course" value="85" min="0" max="360" onchange="recalculateFlight()" class="w-full bg-[#0a0d14] border border-slate-600 rounded p-1.5 text-xs text-white text-center focus:border-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-[8px] text-slate-400 font-bold uppercase mb-1">Tempo/bateria (min)</label>
+                    <input type="number" id="battery-time" value="45" onchange="recalculateFlight()" class="w-full bg-[#0a0d14] border border-slate-600 rounded p-1.5 text-xs text-white text-center focus:border-amber-500 outline-none">
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mb-2">
+                <div>
+                    <label class="block text-[8px] text-slate-400 font-bold uppercase mb-1">Qtd. baterias</label>
+                    <input type="number" id="battery-count" value="6" onchange="recalculateFlight()" class="w-full bg-[#0a0d14] border border-slate-600 rounded p-1.5 text-xs text-white text-center focus:border-amber-500 outline-none">
+                </div>
+                <div class="flex items-end pb-1">
+                    <label class="flex items-center gap-2 cursor-pointer select-none">
+                        <input type="checkbox" id="flight-imu-cal" checked onchange="recalculateFlight()" class="rounded border-slate-600 bg-[#0a0d14] text-cyan-500 focus:ring-cyan-500/40">
+                        <span class="text-[8px] text-slate-400 font-bold uppercase">Calibração IMU</span>
+                    </label>
+                </div>
+            </div>
+            <p id="flight-spacing-hint" class="text-[7px] text-slate-500 font-mono leading-snug mb-1">Espaçamento / intervalo foto: —</p>
+
+            <div class="mission-config-actions">
+                <button type="button" class="btn-mission-close" onclick="closeMissionConfigDialog()">Fechar</button>
+                <button type="button" class="btn-mission-apply" onclick="applyMissionConfigDialog()">Aplicar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pré-visualização: zoom/escala do mapa coroplético antes do PNG -->
+    <div id="choropleth-export-modal" class="choropleth-export-modal hidden" aria-hidden="true">
+        <div class="choropleth-export-panel" role="dialog" aria-labelledby="choropleth-export-title">
+            <h3 id="choropleth-export-title">Enquadrar PNG</h3>
+            <p>Arraste o mapa · roda do rato ou slider · saída 2560×1440</p>
+            <div class="choropleth-export-zoom-row">
+                <label for="choropleth-export-zoom" class="text-[8px] font-black uppercase text-slate-400 tracking-widest">Zoom</label>
+                <span id="choropleth-export-zoom-val" class="choropleth-export-zoom-meta">—</span>
+                <input type="range" id="choropleth-export-zoom" min="-2" max="6" step="1" value="1" />
+                <span id="choropleth-export-scale-hint" class="choropleth-export-zoom-meta text-slate-400">Escala —</span>
+            </div>
+            <div class="choropleth-export-actions">
+                <button type="button" class="btn-choro-reset" onclick="resetChoroplethExportFrame()">Redefinir enquadramento</button>
+                <button type="button" class="btn-choro-cancel" onclick="cancelChoroplethExportPreview()">Cancelar</button>
+                <button type="button" class="btn-choro-download" onclick="confirmChoroplethExportDownload()">Gerar e baixar PNG</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- OVERLAY GERADOR DE PDF -->
+    <div id="export-msg" class="export-overlay">
+        <div class="flex flex-col items-center gap-6 text-center px-8 bg-[#0a0d14] p-10 rounded-3xl border border-white/10 shadow-2xl">
+            <div class="relative">
+                <i data-lucide="scan-face" class="animate-pulse text-aeroplan-green" size="56"></i>
+                <div class="absolute -top-2 -right-2 w-4 h-4 bg-cyan-400 rounded-full animate-ping"></div>
+            </div>
+            <div>
+                <h3 class="text-xl font-black uppercase tracking-widest text-white mb-2">Motor de Relatórios</h3>
+                <p id="export-status-text" class="text-xs text-slate-400 font-bold uppercase tracking-widest bg-slate-900 px-4 py-2 rounded-lg inline-block border border-slate-800 shadow-inner">
+                    Aguarde: a gerar relatório A4 retrato…
+                </p>
+            </div>
+            <div class="w-64 h-1.5 bg-slate-800 rounded-full mt-2 overflow-hidden border border-slate-700">
+                <div class="h-full bg-gradient-to-r from-aeroplan-green to-cyan-400 w-full animate-[progress_2s_ease-in-out_infinite]"></div>
+            </div>
+        </div>
+    </div>
+
+        <script src="app.js?v=20261129a" defer></script>
+        <script src="bairros_batch.js?v=20261106c" defer></script>
+</body>
+</html>

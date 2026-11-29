@@ -1,0 +1,2431 @@
+{
+  "version": "ibge-ntrip-sourcetable-20261129",
+  "note": "RBMC-IP ao vivo + catálogo CSV. ntripLive=true tem mount no caster (preferir sufixo 0). ntripLive=false: coordenadas oficiais, sem stream na sourcetable actual.",
+  "stations": [
+    {
+      "code": "ALAR",
+      "mountpoint": "ALAR0",
+      "altMounts": [
+        "ALAR0"
+      ],
+      "name": "Arapiraca",
+      "lat": -9.74922456,
+      "lon": -36.65341989,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": false
+    },
+    {
+      "code": "ALMC",
+      "mountpoint": "ALMC0",
+      "altMounts": [
+        "ALMC0"
+      ],
+      "name": "Maceio - UFAL",
+      "lat": -9.46527858,
+      "lon": -35.82653975,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "AMCO",
+      "mountpoint": "AMCO",
+      "altMounts": [
+        "AMCO"
+      ],
+      "name": "AMCO (AM)",
+      "lat": -4.87198932,
+      "lon": -65.33397892,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "AMCR",
+      "mountpoint": "AMCR0",
+      "altMounts": [
+        "AMCR0"
+      ],
+      "name": "Coari - IBGE",
+      "lat": -4.08582284,
+      "lon": -63.14220381,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "AMHA",
+      "mountpoint": "AMHA",
+      "altMounts": [
+        "AMHA"
+      ],
+      "name": "AMHA (AM)",
+      "lat": -7.51674956,
+      "lon": -63.02840132,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "AMPT",
+      "mountpoint": "AMPT0",
+      "altMounts": [
+        "AMPT0"
+      ],
+      "name": "Parintins - UFAM",
+      "lat": -2.65423516,
+      "lon": -56.74836909,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "AMTE",
+      "mountpoint": "AMTE0",
+      "altMounts": [
+        "AMTE0"
+      ],
+      "name": "Tefe",
+      "lat": -3.34569036,
+      "lon": -64.70665009,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": false
+    },
+    {
+      "code": "AMTG",
+      "mountpoint": "AMTG",
+      "altMounts": [
+        "AMTG"
+      ],
+      "name": "AMTG (AM)",
+      "lat": -4.23051349,
+      "lon": -69.91471923,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "AMUA",
+      "mountpoint": "AMUA0",
+      "altMounts": [
+        "AMUA0"
+      ],
+      "name": "Manaus - UEA",
+      "lat": -3.09184208,
+      "lon": -60.01815706,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "APLJ",
+      "mountpoint": "APLJ0",
+      "altMounts": [
+        "APLJ0"
+      ],
+      "name": "Laranjal do Jari",
+      "lat": -0.82200133,
+      "lon": -52.51559309,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": false
+    },
+    {
+      "code": "APMA",
+      "mountpoint": "APMA0",
+      "altMounts": [
+        "APMA0"
+      ],
+      "name": "Macapa - DTCEA",
+      "lat": 0.04703506,
+      "lon": -51.09713601,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "APS1",
+      "mountpoint": "APS10",
+      "altMounts": [
+        "APS10"
+      ],
+      "name": "Santana - Docas",
+      "lat": -0.05951355,
+      "lon": -51.16649729,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "BABJ",
+      "mountpoint": "BABJ0",
+      "altMounts": [
+        "BABJ0"
+      ],
+      "name": "Bom Jesus da Lapa - IF Baiano",
+      "lat": -13.26145978,
+      "lon": -43.54706544,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "BABR",
+      "mountpoint": "BABR0",
+      "altMounts": [
+        "BABR0"
+      ],
+      "name": "Barreiras",
+      "lat": -12.15004295,
+      "lon": -44.99489508,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "LEICA GR50",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "BAIC",
+      "mountpoint": "BAIC0",
+      "altMounts": [
+        "BAIC0"
+      ],
+      "name": "Irece - IFBA",
+      "lat": -11.32744111,
+      "lon": -41.86504966,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "LEICA GR50",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "BAIL",
+      "mountpoint": "BAIL0",
+      "altMounts": [
+        "BAIL0"
+      ],
+      "name": "Ilheus",
+      "lat": -14.79660267,
+      "lon": -39.1723851,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "BAIT",
+      "mountpoint": "BAIT0",
+      "altMounts": [
+        "BAIT0"
+      ],
+      "name": "Itaberaba",
+      "lat": -12.52134707,
+      "lon": -40.28865655,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "BAPA",
+      "mountpoint": "BAPA0",
+      "altMounts": [
+        "BAPA0"
+      ],
+      "name": "Paulo Afonso",
+      "lat": -9.39014689,
+      "lon": -38.21546204,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "BATF",
+      "mountpoint": "BATF0",
+      "altMounts": [
+        "BATF0"
+      ],
+      "name": "Teixeira de Freitas",
+      "lat": -17.55487149,
+      "lon": -39.74334458,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "BAVC",
+      "mountpoint": "BAVC0",
+      "altMounts": [
+        "BAVC0",
+        "BAVC1"
+      ],
+      "name": "Vitoria da Conquista",
+      "lat": -14.88831229,
+      "lon": -40.80270244,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": false
+    },
+    {
+      "code": "BELE",
+      "mountpoint": "BELE0",
+      "altMounts": [
+        "BELE0"
+      ],
+      "name": "Belem",
+      "lat": -1.40879547,
+      "lon": -48.46254961,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": false
+    },
+    {
+      "code": "BEPA",
+      "mountpoint": "BEPA0",
+      "altMounts": [
+        "BEPA0"
+      ],
+      "name": "Belem - INPE",
+      "lat": -1.46080834,
+      "lon": -48.44140705,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "BOAV",
+      "mountpoint": "BOAV0",
+      "altMounts": [
+        "BOAV0"
+      ],
+      "name": "Boa Vista",
+      "lat": 2.84518235,
+      "lon": -60.70111493,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "BRAZ",
+      "mountpoint": "BRAZ0",
+      "altMounts": [
+        "BRAZ0",
+        "BRAZ1"
+      ],
+      "name": "Brasilia",
+      "lat": -15.94747534,
+      "lon": -47.87786898,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "LEICA GR50",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "BRFT",
+      "mountpoint": "BRFT",
+      "altMounts": [
+        "BRFT"
+      ],
+      "name": "BRFT (CE)",
+      "lat": -3.87744738,
+      "lon": -38.42553716,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "CEEU",
+      "mountpoint": "CEEU0",
+      "altMounts": [
+        "CEEU0",
+        "CEEU1"
+      ],
+      "name": "Eusebio",
+      "lat": -3.87754882,
+      "lon": -38.42554059,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "CEFE",
+      "mountpoint": "CEFE0",
+      "altMounts": [
+        "CEFE0",
+        "CEFE1"
+      ],
+      "name": "Vitoria(CEFET)",
+      "lat": -20.31079446,
+      "lon": -40.31945489,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "CEFT",
+      "mountpoint": "CEFT",
+      "altMounts": [
+        "CEFT"
+      ],
+      "name": "CEFT (CE)",
+      "lat": -3.71081172,
+      "lon": -38.47291786,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "CESB",
+      "mountpoint": "CESB0",
+      "altMounts": [
+        "CESB0"
+      ],
+      "name": "Sobral",
+      "lat": -3.68126997,
+      "lon": -40.33748675,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "CHPI",
+      "mountpoint": "CHPI",
+      "altMounts": [
+        "CHPI"
+      ],
+      "name": "CHPI (SP)",
+      "lat": -22.68714628,
+      "lon": -44.9851583,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "CORU",
+      "mountpoint": "CORU0",
+      "altMounts": [
+        "CORU0"
+      ],
+      "name": "Corumba - UFMS",
+      "lat": -19.00028141,
+      "lon": -57.62961473,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "CRAT",
+      "mountpoint": "CRAT0",
+      "altMounts": [
+        "CRAT0"
+      ],
+      "name": "Crato",
+      "lat": -7.23801871,
+      "lon": -39.4156055,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR5",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "CRUZ",
+      "mountpoint": "CRUZ",
+      "altMounts": [
+        "CRUZ"
+      ],
+      "name": "CRUZ (AC)",
+      "lat": -7.61116266,
+      "lon": -72.67211015,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "CUIB",
+      "mountpoint": "CUIB0",
+      "altMounts": [
+        "CUIB0",
+        "CUIB1"
+      ],
+      "name": "Cuiaba",
+      "lat": -15.55526299,
+      "lon": -56.06986655,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "EACH",
+      "mountpoint": "EACH0",
+      "altMounts": [
+        "EACH0"
+      ],
+      "name": "Sao Paulo - USP Leste",
+      "lat": -23.48155046,
+      "lon": -46.49969691,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "EESC",
+      "mountpoint": "EESC0",
+      "altMounts": [
+        "EESC0"
+      ],
+      "name": "Sao Carlos",
+      "lat": -22.00494889,
+      "lon": -47.89918047,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "ESNV",
+      "mountpoint": "ESNV0",
+      "altMounts": [
+        "ESNV0"
+      ],
+      "name": "Nova Venecia",
+      "lat": -18.71351505,
+      "lon": -40.37771068,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "LEICA GR50",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "GOGY",
+      "mountpoint": "GOGY0",
+      "altMounts": [
+        "GOGY0",
+        "GOGY1"
+      ],
+      "name": "Goiania",
+      "lat": -16.66472847,
+      "lon": -49.25467304,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "GOJA",
+      "mountpoint": "GOJA0",
+      "altMounts": [
+        "GOJA0"
+      ],
+      "name": "Jatai",
+      "lat": -17.88327893,
+      "lon": -51.72610889,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "LEICA GR50",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "GOUR",
+      "mountpoint": "GOUR0",
+      "altMounts": [
+        "GOUR0"
+      ],
+      "name": "Uruacu",
+      "lat": -14.50922562,
+      "lon": -49.14358436,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "GUAI",
+      "mountpoint": "GUAI0",
+      "altMounts": [
+        "GUAI0"
+      ],
+      "name": "Guaira - ITAIPU",
+      "lat": -24.08406962,
+      "lon": -54.26239907,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "IFSC",
+      "mountpoint": "IFSC0",
+      "altMounts": [
+        "IFSC0"
+      ],
+      "name": "Florianopolis - IFSC",
+      "lat": -27.59443326,
+      "lon": -48.54208339,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "ILHA",
+      "mountpoint": "ILHA0",
+      "altMounts": [
+        "ILHA0"
+      ],
+      "name": "Ilha Solteira",
+      "lat": -20.42778478,
+      "lon": -51.34338477,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "LEICA GR25",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "IMPZ",
+      "mountpoint": "IMPZ0",
+      "altMounts": [
+        "IMPZ0"
+      ],
+      "name": "Imperatriz",
+      "lat": -5.49176623,
+      "lon": -47.49723459,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "LEICA GR50",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "ITAI",
+      "mountpoint": "ITAI0",
+      "altMounts": [
+        "ITAI0"
+      ],
+      "name": "Foz do Iguacu - ITAIPU",
+      "lat": -25.42067845,
+      "lon": -54.58829302,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MABA",
+      "mountpoint": "MABA0",
+      "altMounts": [
+        "MABA0"
+      ],
+      "name": "Maraba",
+      "lat": -5.36237867,
+      "lon": -49.12229766,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MABB",
+      "mountpoint": "MABB0",
+      "altMounts": [
+        "MABB0"
+      ],
+      "name": "Bacabal",
+      "lat": -4.24095921,
+      "lon": -44.81572254,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MGBH",
+      "mountpoint": "MGBH0",
+      "altMounts": [
+        "MGBH0"
+      ],
+      "name": "Belo Horizonte",
+      "lat": -19.94190085,
+      "lon": -43.92489697,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MGGV",
+      "mountpoint": "MGGV0",
+      "altMounts": [
+        "MGGV0"
+      ],
+      "name": "Governador Valadares",
+      "lat": -18.83001966,
+      "lon": -41.9759887,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "LEICA GR50",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MGIN",
+      "mountpoint": "MGIN0",
+      "altMounts": [
+        "MGIN0"
+      ],
+      "name": "Inconfidentes",
+      "lat": -22.31856202,
+      "lon": -46.32802405,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MGJA",
+      "mountpoint": "MGJA0",
+      "altMounts": [
+        "MGJA0"
+      ],
+      "name": "Januaria",
+      "lat": -15.44757973,
+      "lon": -44.36824812,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MGJF",
+      "mountpoint": "MGJF0",
+      "altMounts": [
+        "MGJF0"
+      ],
+      "name": "Juiz de Fora",
+      "lat": -21.77683267,
+      "lon": -43.37257774,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MGJP",
+      "mountpoint": "MGJP0",
+      "altMounts": [
+        "MGJP0"
+      ],
+      "name": "Belo Horizonte - FJP",
+      "lat": -19.85198572,
+      "lon": -43.96508901,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "LEICA GR25",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MGLA",
+      "mountpoint": "MGLA0",
+      "altMounts": [
+        "MGLA0",
+        "MGLA1"
+      ],
+      "name": "Lavras",
+      "lat": -21.22906449,
+      "lon": -44.97489895,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MGMC",
+      "mountpoint": "MGMC0",
+      "altMounts": [
+        "MGMC0"
+      ],
+      "name": "Montes Claros",
+      "lat": -16.71639215,
+      "lon": -43.85831659,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "LEICA GR50",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MGMT",
+      "mountpoint": "MGMT0",
+      "altMounts": [
+        "MGMT0"
+      ],
+      "name": "Monte Carmelo",
+      "lat": -18.72410353,
+      "lon": -47.52379501,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MGRP",
+      "mountpoint": "MGRP0",
+      "altMounts": [
+        "MGRP0"
+      ],
+      "name": "Rio Paranaiba",
+      "lat": -19.20986062,
+      "lon": -46.13255182,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MGTO",
+      "mountpoint": "MGTO",
+      "altMounts": [
+        "MGTO"
+      ],
+      "name": "MGTO (MG)",
+      "lat": -17.8839965,
+      "lon": -41.49847635,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "MGUB",
+      "mountpoint": "MGUB0",
+      "altMounts": [
+        "MGUB0"
+      ],
+      "name": "Uberlandia",
+      "lat": -18.91916334,
+      "lon": -48.25604935,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MSAQ",
+      "mountpoint": "MSAQ",
+      "altMounts": [
+        "MSAQ"
+      ],
+      "name": "MSAQ (MS)",
+      "lat": -20.45294334,
+      "lon": -55.67116465,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "MSBL",
+      "mountpoint": "MSBL",
+      "altMounts": [
+        "MSBL"
+      ],
+      "name": "MSBL (MS)",
+      "lat": -22.10688814,
+      "lon": -56.53094235,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "MSDR",
+      "mountpoint": "MSDR0",
+      "altMounts": [
+        "MSDR0"
+      ],
+      "name": "Dourados",
+      "lat": -22.19410628,
+      "lon": -54.93040182,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MSGR",
+      "mountpoint": "MSGR0",
+      "altMounts": [
+        "MSGR0"
+      ],
+      "name": "Campo Grande/Embrapa",
+      "lat": -20.44536725,
+      "lon": -54.72340542,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MSJR",
+      "mountpoint": "MSJR",
+      "altMounts": [
+        "MSJR"
+      ],
+      "name": "MSJR (MS)",
+      "lat": -21.49844684,
+      "lon": -56.1589799,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "MSMJ",
+      "mountpoint": "MSMJ",
+      "altMounts": [
+        "MSMJ"
+      ],
+      "name": "MSMJ (MS)",
+      "lat": -21.61820895,
+      "lon": -55.13795626,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "MSMN",
+      "mountpoint": "MSMN",
+      "altMounts": [
+        "MSMN"
+      ],
+      "name": "MSMN (MS)",
+      "lat": -23.92354259,
+      "lon": -54.28658451,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "MSNV",
+      "mountpoint": "MSNV",
+      "altMounts": [
+        "MSNV"
+      ],
+      "name": "MSNV (MS)",
+      "lat": -23.02204089,
+      "lon": -54.1920671,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "MSPM",
+      "mountpoint": "MSPM",
+      "altMounts": [
+        "MSPM"
+      ],
+      "name": "MSPM (MS)",
+      "lat": -21.69769151,
+      "lon": -57.88402171,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "MSPP",
+      "mountpoint": "MSPP",
+      "altMounts": [
+        "MSPP"
+      ],
+      "name": "MSPP (MS)",
+      "lat": -22.62162462,
+      "lon": -55.60885377,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "MTCA",
+      "mountpoint": "MTCA0",
+      "altMounts": [
+        "MTCA0"
+      ],
+      "name": "Caceres",
+      "lat": -16.13046811,
+      "lon": -57.6908393,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MTGA",
+      "mountpoint": "MTGA0",
+      "altMounts": [
+        "MTGA0",
+        "MTGA1"
+      ],
+      "name": "Barra do Garcas - UFMT",
+      "lat": -15.87529011,
+      "lon": -52.31207108,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "MTJI",
+      "mountpoint": "MTJI",
+      "altMounts": [
+        "MTJI"
+      ],
+      "name": "MTJI (MT)",
+      "lat": -11.44874472,
+      "lon": -58.7235846,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "MTLA",
+      "mountpoint": "MTLA0",
+      "altMounts": [
+        "MTLA0"
+      ],
+      "name": "Pontes e Lacerda",
+      "lat": -15.22828234,
+      "lon": -59.35046865,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "LEICA GR25",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": false
+    },
+    {
+      "code": "MTLE",
+      "mountpoint": "MTLE0",
+      "altMounts": [
+        "MTLE0"
+      ],
+      "name": "Primavera do Leste",
+      "lat": -15.55376621,
+      "lon": -54.2824666,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": false
+    },
+    {
+      "code": "MTSC",
+      "mountpoint": "MTSC",
+      "altMounts": [
+        "MTSC"
+      ],
+      "name": "MTSC (MT)",
+      "lat": -16.68752906,
+      "lon": -56.17433171,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "MTSR",
+      "mountpoint": "MTSR0",
+      "altMounts": [
+        "MTSR0"
+      ],
+      "name": "Sorriso",
+      "lat": -12.54523493,
+      "lon": -55.72741303,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "NAUS",
+      "mountpoint": "NAUS0",
+      "altMounts": [
+        "NAUS0"
+      ],
+      "name": "Manaus",
+      "lat": -3.02291966,
+      "lon": -60.05501664,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "NEIA",
+      "mountpoint": "NEIA0",
+      "altMounts": [
+        "NEIA0"
+      ],
+      "name": "Cananeia",
+      "lat": -25.02023931,
+      "lon": -47.92496852,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "OBRA",
+      "mountpoint": "OBRA",
+      "altMounts": [
+        "OBRA"
+      ],
+      "name": "OBRA",
+      "lat": -27.47361359,
+      "lon": -55.1302817,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "ONRJ",
+      "mountpoint": "ONRJ0",
+      "altMounts": [
+        "ONRJ0"
+      ],
+      "name": "Rio de Janeiro(ON)",
+      "lat": -22.89570056,
+      "lon": -43.2243316,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "PAAR",
+      "mountpoint": "PAAR0",
+      "altMounts": [
+        "PAAR0",
+        "PAAR1"
+      ],
+      "name": "Altamira - UFPA",
+      "lat": -3.21167665,
+      "lon": -52.212763,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": false
+    },
+    {
+      "code": "PACO",
+      "mountpoint": "PACO",
+      "altMounts": [
+        "PACO"
+      ],
+      "name": "PACO",
+      "lat": -29.71426714,
+      "lon": -57.08636622,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "PAIT",
+      "mountpoint": "PAIT0",
+      "altMounts": [
+        "PAIT0"
+      ],
+      "name": "Itaituba",
+      "lat": -4.28765675,
+      "lon": -56.0363558,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": false
+    },
+    {
+      "code": "PASM",
+      "mountpoint": "PASM0",
+      "altMounts": [
+        "PASM0"
+      ],
+      "name": "Santarem - INCRA",
+      "lat": -2.42796798,
+      "lon": -54.72890121,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "PBCG",
+      "mountpoint": "PBCG0",
+      "altMounts": [
+        "PBCG0"
+      ],
+      "name": "Campina Grande",
+      "lat": -7.21367781,
+      "lon": -35.90713769,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "PBJP",
+      "mountpoint": "PBJP0",
+      "altMounts": [
+        "PBJP0",
+        "PBJP1"
+      ],
+      "name": "Joao Pessoa",
+      "lat": -7.13627811,
+      "lon": -34.87342398,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "PBPT",
+      "mountpoint": "PBPT0",
+      "altMounts": [
+        "PBPT0"
+      ],
+      "name": "Patos",
+      "lat": -7.07489293,
+      "lon": -37.2863129,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "LEICA GR50",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "PEAF",
+      "mountpoint": "PEAF0",
+      "altMounts": [
+        "PEAF0"
+      ],
+      "name": "Afogados da Ingazeira",
+      "lat": -7.76411208,
+      "lon": -37.63195523,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "PECA",
+      "mountpoint": "PECA0",
+      "altMounts": [
+        "PECA0"
+      ],
+      "name": "Caruaru - UFPE",
+      "lat": -8.22599094,
+      "lon": -35.98102391,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": false
+    },
+    {
+      "code": "PEPE",
+      "mountpoint": "PEPE0",
+      "altMounts": [
+        "PEPE0"
+      ],
+      "name": "Petrolina",
+      "lat": -9.38441823,
+      "lon": -40.50612362,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": false
+    },
+    {
+      "code": "PERC",
+      "mountpoint": "PERC0",
+      "altMounts": [
+        "PERC0"
+      ],
+      "name": "Recife - IFPE",
+      "lat": -8.05880089,
+      "lon": -34.95038468,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "PICR",
+      "mountpoint": "PICR",
+      "altMounts": [
+        "PICR"
+      ],
+      "name": "PICR (PI)",
+      "lat": -10.43018946,
+      "lon": -45.17320394,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "PIFL",
+      "mountpoint": "PIFL0",
+      "altMounts": [
+        "PIFL0"
+      ],
+      "name": "Floriano",
+      "lat": -6.78812759,
+      "lon": -43.04115626,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": false
+    },
+    {
+      "code": "PISR",
+      "mountpoint": "PISR0",
+      "altMounts": [
+        "PISR0"
+      ],
+      "name": "Sao Raimundo Nonato",
+      "lat": -9.03069345,
+      "lon": -42.70275882,
+      "format": "RTCM 3.0",
+      "nav": "GPS",
+      "receiver": "TRIMBLE NETRS",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": false
+    },
+    {
+      "code": "PITN",
+      "mountpoint": "PITN",
+      "altMounts": [
+        "PITN"
+      ],
+      "name": "PITN (PI)",
+      "lat": -5.10248156,
+      "lon": -42.79302922,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "POAL",
+      "mountpoint": "POAL0",
+      "altMounts": [
+        "POAL0",
+        "POAL1"
+      ],
+      "name": "Porto Alegre",
+      "lat": -30.07404243,
+      "lon": -51.11976479,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "POLI",
+      "mountpoint": "POLI0",
+      "altMounts": [
+        "POLI0",
+        "POLI1"
+      ],
+      "name": "Sao Paulo",
+      "lat": -23.55564786,
+      "lon": -46.730312,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "POVE",
+      "mountpoint": "POVE0",
+      "altMounts": [
+        "POVE0",
+        "POVE1"
+      ],
+      "name": "Porto Velho",
+      "lat": -8.70933659,
+      "lon": -63.89631978,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "PPTE",
+      "mountpoint": "PPTE0",
+      "altMounts": [
+        "PPTE0",
+        "PPTE1"
+      ],
+      "name": "Presidente Prudente",
+      "lat": -22.11990474,
+      "lon": -51.40853402,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "PRCL",
+      "mountpoint": "PRCL0",
+      "altMounts": [
+        "PRCL0"
+      ],
+      "name": "Cascavel - Unioeste",
+      "lat": -24.9879909,
+      "lon": -53.45101256,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "LEICA GR50",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "PRCV",
+      "mountpoint": "PRCV",
+      "altMounts": [
+        "PRCV"
+      ],
+      "name": "PRCV (PR)",
+      "lat": -24.96275473,
+      "lon": -53.4663292,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "PRGU",
+      "mountpoint": "PRGU0",
+      "altMounts": [
+        "PRGU0",
+        "PRGU1"
+      ],
+      "name": "Guarapuava",
+      "lat": -25.38399834,
+      "lon": -51.48757782,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "PRMA",
+      "mountpoint": "PRMA0",
+      "altMounts": [
+        "PRMA0"
+      ],
+      "name": "Maringa",
+      "lat": -23.40968829,
+      "lon": -51.93842421,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "PRPI",
+      "mountpoint": "PRPI",
+      "altMounts": [
+        "PRPI"
+      ],
+      "name": "PRPI (PR)",
+      "lat": -25.38673185,
+      "lon": -49.12654345,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "PRUR",
+      "mountpoint": "PRUR0",
+      "altMounts": [
+        "PRUR0"
+      ],
+      "name": "Umuarama",
+      "lat": -23.80608449,
+      "lon": -53.32066073,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "RIOB",
+      "mountpoint": "RIOB",
+      "altMounts": [
+        "RIOB"
+      ],
+      "name": "RIOB (AC)",
+      "lat": -9.96545905,
+      "lon": -67.80281163,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "RJCG",
+      "mountpoint": "RJCG0",
+      "altMounts": [
+        "RJCG0",
+        "RJCG1"
+      ],
+      "name": "Campos dos Goytacazes",
+      "lat": -21.76486581,
+      "lon": -41.32615575,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "LEICA GR50",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "RJFB",
+      "mountpoint": "RJFB0",
+      "altMounts": [
+        "RJFB0"
+      ],
+      "name": "Nova Friburgo",
+      "lat": -22.28626205,
+      "lon": -42.54110457,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "RJNI",
+      "mountpoint": "RJNI0",
+      "altMounts": [
+        "RJNI0",
+        "RJNI1"
+      ],
+      "name": "Niteroi UFF",
+      "lat": -22.90593577,
+      "lon": -43.13380398,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "RJRE",
+      "mountpoint": "RJRE",
+      "altMounts": [
+        "RJRE"
+      ],
+      "name": "RJRE (RJ)",
+      "lat": -22.45271331,
+      "lon": -44.38022199,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "RJVA",
+      "mountpoint": "RJVA0",
+      "altMounts": [
+        "RJVA0"
+      ],
+      "name": "Obs. Nac. Vassouras",
+      "lat": -22.40221101,
+      "lon": -43.65186274,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR5",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": false
+    },
+    {
+      "code": "RNNA",
+      "mountpoint": "RNNA0",
+      "altMounts": [
+        "RNNA0",
+        "RNNA1"
+      ],
+      "name": "Natal",
+      "lat": -5.83614061,
+      "lon": -35.20770792,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "RNPF",
+      "mountpoint": "RNPF0",
+      "altMounts": [
+        "RNPF0"
+      ],
+      "name": "Pau dos Ferros",
+      "lat": -6.13176728,
+      "lon": -38.20682832,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "ROCO",
+      "mountpoint": "ROCO0",
+      "altMounts": [
+        "ROCO0"
+      ],
+      "name": "Colorado do Oeste - IFRO",
+      "lat": -13.11411041,
+      "lon": -60.48625471,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "ROGU",
+      "mountpoint": "ROGU0",
+      "altMounts": [
+        "ROGU0"
+      ],
+      "name": "Guajara-Mirim - IFRO",
+      "lat": -10.7617336,
+      "lon": -65.3154331,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "LEICA GR50",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "ROJI",
+      "mountpoint": "ROJI0",
+      "altMounts": [
+        "ROJI0"
+      ],
+      "name": "Ji-Parana",
+      "lat": -10.86390089,
+      "lon": -61.95971538,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "ROSA",
+      "mountpoint": "ROSA0",
+      "altMounts": [
+        "ROSA0"
+      ],
+      "name": "Rosana",
+      "lat": -22.52330371,
+      "lon": -52.95208848,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "RSAL",
+      "mountpoint": "RSAL0",
+      "altMounts": [
+        "RSAL0"
+      ],
+      "name": "Alegrete",
+      "lat": -29.78944546,
+      "lon": -55.76883972,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "RSCL",
+      "mountpoint": "RSCL0",
+      "altMounts": [
+        "RSCL0"
+      ],
+      "name": "Cerro Largo",
+      "lat": -28.14188036,
+      "lon": -54.75475928,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "RSPE",
+      "mountpoint": "RSPE0",
+      "altMounts": [
+        "RSPE0"
+      ],
+      "name": "Pelotas",
+      "lat": -31.80244945,
+      "lon": -52.41762854,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": false
+    },
+    {
+      "code": "RSPF",
+      "mountpoint": "RSPF0",
+      "altMounts": [
+        "RSPF0"
+      ],
+      "name": "Passo Fundo",
+      "lat": -28.22813983,
+      "lon": -52.39062023,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "RSSL",
+      "mountpoint": "RSSL0",
+      "altMounts": [
+        "RSSL0"
+      ],
+      "name": "Sao Leopoldo",
+      "lat": -29.79299482,
+      "lon": -51.15242215,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SAGA",
+      "mountpoint": "SAGA0",
+      "altMounts": [
+        "SAGA0"
+      ],
+      "name": "Sao Gabriel da Cachoeira",
+      "lat": -0.14385447,
+      "lon": -67.05778104,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR5",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SALU",
+      "mountpoint": "SALU0",
+      "altMounts": [
+        "SALU0"
+      ],
+      "name": "Sao Luis",
+      "lat": -2.59345947,
+      "lon": -44.21247891,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SAVO",
+      "mountpoint": "SAVO0",
+      "altMounts": [
+        "SAVO0"
+      ],
+      "name": "Salvador(INCRA)",
+      "lat": -12.93924684,
+      "lon": -38.43225372,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SCAQ",
+      "mountpoint": "SCAQ0",
+      "altMounts": [
+        "SCAQ0"
+      ],
+      "name": "Araquari",
+      "lat": -26.39375675,
+      "lon": -48.73744077,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SCBL",
+      "mountpoint": "SCBL0",
+      "altMounts": [
+        "SCBL0"
+      ],
+      "name": "Blumenau",
+      "lat": -26.88182915,
+      "lon": -49.13738437,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR5",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": false
+    },
+    {
+      "code": "SCCA",
+      "mountpoint": "SCCA0",
+      "altMounts": [
+        "SCCA0"
+      ],
+      "name": "Cacador",
+      "lat": -26.77972777,
+      "lon": -51.03931313,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SCCH",
+      "mountpoint": "SCCH0",
+      "altMounts": [
+        "SCCH0",
+        "SCCH1"
+      ],
+      "name": "Chapeco",
+      "lat": -27.13756575,
+      "lon": -52.59950675,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SCCR",
+      "mountpoint": "SCCR0",
+      "altMounts": [
+        "SCCR0",
+        "SCCR1"
+      ],
+      "name": "Criciuma",
+      "lat": -28.67784762,
+      "lon": -49.33173286,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SCFL",
+      "mountpoint": "SCFL0",
+      "altMounts": [
+        "SCFL0"
+      ],
+      "name": "Florianopolis",
+      "lat": -27.59937948,
+      "lon": -48.51953377,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "LEICA GR25",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SCIM",
+      "mountpoint": "SCIM0",
+      "altMounts": [
+        "SCIM0",
+        "SCIM1"
+      ],
+      "name": "Imbituba - Porto",
+      "lat": -28.23664579,
+      "lon": -48.65531075,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SCLA",
+      "mountpoint": "SCLA0",
+      "altMounts": [
+        "SCLA0"
+      ],
+      "name": "Lages",
+      "lat": -27.79283568,
+      "lon": -50.3042613,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SEAJ",
+      "mountpoint": "SEAJ0",
+      "altMounts": [
+        "SEAJ0"
+      ],
+      "name": "Aracaju",
+      "lat": -10.9296328,
+      "lon": -37.10427789,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SJRP",
+      "mountpoint": "SJRP0",
+      "altMounts": [
+        "SJRP0"
+      ],
+      "name": "Sao Jose do Rio Preto",
+      "lat": -20.78551898,
+      "lon": -49.35995068,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SJSP",
+      "mountpoint": "SJSP0",
+      "altMounts": [
+        "SJSP0"
+      ],
+      "name": "Sao Jose dos Campos",
+      "lat": -23.20713242,
+      "lon": -45.86173778,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SMAR",
+      "mountpoint": "SMAR0",
+      "altMounts": [
+        "SMAR0"
+      ],
+      "name": "Santa Maria",
+      "lat": -29.71892388,
+      "lon": -53.71659314,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SPAR",
+      "mountpoint": "SPAR",
+      "altMounts": [
+        "SPAR"
+      ],
+      "name": "SPAR (SP)",
+      "lat": -21.18466611,
+      "lon": -50.43978813,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "SPBO",
+      "mountpoint": "SPBO0",
+      "altMounts": [
+        "SPBO0"
+      ],
+      "name": "Botucatu",
+      "lat": -22.85246737,
+      "lon": -48.43230056,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SPC1",
+      "mountpoint": "SPC10",
+      "altMounts": [
+        "SPC10",
+        "SPC11"
+      ],
+      "name": "Campinas - UNICAMP",
+      "lat": -22.81628626,
+      "lon": -47.06269329,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SPDR",
+      "mountpoint": "SPDR",
+      "altMounts": [
+        "SPDR"
+      ],
+      "name": "SPDR (SP)",
+      "lat": -21.46160445,
+      "lon": -51.55425737,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "SPFE",
+      "mountpoint": "SPFE0",
+      "altMounts": [
+        "SPFE0"
+      ],
+      "name": "Fernandopolis",
+      "lat": -20.26287522,
+      "lon": -50.2286952,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SPFR",
+      "mountpoint": "SPFR0",
+      "altMounts": [
+        "SPFR0"
+      ],
+      "name": "Franca",
+      "lat": -20.51057351,
+      "lon": -47.3866418,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SPJA",
+      "mountpoint": "SPJA0",
+      "altMounts": [
+        "SPJA0",
+        "SPJA1"
+      ],
+      "name": "Jaboticabal",
+      "lat": -21.2410733,
+      "lon": -48.28670287,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SPLI",
+      "mountpoint": "SPLI0",
+      "altMounts": [
+        "SPLI0"
+      ],
+      "name": "Lins",
+      "lat": -21.66520419,
+      "lon": -49.73369509,
+      "format": "RTCM 3.3",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "SEPT POLARX5S",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SPOR",
+      "mountpoint": "SPOR0",
+      "altMounts": [
+        "SPOR0"
+      ],
+      "name": "Ourinhos - UNESP",
+      "lat": -22.99916995,
+      "lon": -49.84328801,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR8",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SPS1",
+      "mountpoint": "SPS10",
+      "altMounts": [
+        "SPS10"
+      ],
+      "name": "Sorocaba - UNESP",
+      "lat": -23.47919141,
+      "lon": -47.41683518,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "LEICA GR25",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SPTU",
+      "mountpoint": "SPTU0",
+      "altMounts": [
+        "SPTU0"
+      ],
+      "name": "Tupa",
+      "lat": -21.92911781,
+      "lon": -50.49236961,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SSA1",
+      "mountpoint": "SSA10",
+      "altMounts": [
+        "SSA10"
+      ],
+      "name": "Salvador(Maregrafo)",
+      "lat": -12.97515825,
+      "lon": -38.51648464,
+      "format": "RTCM 3.0",
+      "nav": "GPS+GLO",
+      "receiver": "TRIMBLE NETR5",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "STHA",
+      "mountpoint": "STHA0",
+      "altMounts": [
+        "STHA0"
+      ],
+      "name": "Sta Helena - Agnaldo Fernandes",
+      "lat": -24.84612209,
+      "lon": -54.34278872,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "SVIC",
+      "mountpoint": "SVIC",
+      "altMounts": [
+        "SVIC"
+      ],
+      "name": "SVIC",
+      "lat": -26.99371464,
+      "lon": -54.48752024,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "TOGU",
+      "mountpoint": "TOGU0",
+      "altMounts": [
+        "TOGU0"
+      ],
+      "name": "Gurupi",
+      "lat": -11.74670624,
+      "lon": -49.04909857,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "LEICA GR50",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "TOPL",
+      "mountpoint": "TOPL0",
+      "altMounts": [
+        "TOPL0"
+      ],
+      "name": "Palmas",
+      "lat": -10.17105354,
+      "lon": -48.33067909,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "UBA1",
+      "mountpoint": "UBA10",
+      "altMounts": [
+        "UBA10"
+      ],
+      "name": "Ubatuba(Maregrafo)",
+      "lat": -23.50017695,
+      "lon": -45.11890149,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE ALLOY",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "UFPR",
+      "mountpoint": "UFPR0",
+      "altMounts": [
+        "UFPR0",
+        "UFPR1"
+      ],
+      "name": "Curitiba",
+      "lat": -25.4483686,
+      "lon": -49.23095477,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    },
+    {
+      "code": "UYAR",
+      "mountpoint": "UYAR",
+      "altMounts": [
+        "UYAR"
+      ],
+      "name": "UYAR",
+      "lat": -30.41174814,
+      "lon": -56.49068092,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "UYBU",
+      "mountpoint": "UYBU",
+      "altMounts": [
+        "UYBU"
+      ],
+      "name": "UYBU",
+      "lat": -30.25364159,
+      "lon": -57.60251953,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "UYRB",
+      "mountpoint": "UYRB",
+      "altMounts": [
+        "UYRB"
+      ],
+      "name": "UYRB",
+      "lat": -32.6073032,
+      "lon": -53.40469878,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "UYRI",
+      "mountpoint": "UYRI",
+      "altMounts": [
+        "UYRI"
+      ],
+      "name": "UYRI",
+      "lat": -30.89576291,
+      "lon": -55.55911428,
+      "format": "",
+      "nav": "",
+      "receiver": "",
+      "source": "ibge_csv",
+      "ntripLive": false
+    },
+    {
+      "code": "VICO",
+      "mountpoint": "VICO0",
+      "altMounts": [
+        "VICO0",
+        "VICO1"
+      ],
+      "name": "Vicosa",
+      "lat": -20.76150055,
+      "lon": -42.86998949,
+      "format": "RTCM 3.2",
+      "nav": "GPS+GLO+GAL+BDS+SBAS",
+      "receiver": "TRIMBLE NETR9",
+      "source": "ibge_csv+ntrip",
+      "ntripLive": true
+    }
+  ]
+}

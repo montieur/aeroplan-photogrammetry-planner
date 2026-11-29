@@ -1,0 +1,3 @@
+# Opcional: janela nativa WebView2 (Edge). Em Python 3.14 no Windows o pip pode
+# falhar ao compilar pythonnet; nesse caso main.py usa servidor local + Google Chrome.
+pywebview>=5.0; python_version < "3.14"
