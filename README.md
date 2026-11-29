@@ -4,7 +4,14 @@ Aplicação web (100% front-end + um pequeno servidor local em Python) para plan
 levantamento aerofotogramétrico com drones: carrega a área de interesse, verifica espaço aéreo,
 estima produtividade e clima, encontra bases GNSS/RTK próximas e exporta relatórios.
 
-![AeroPlan — tela de resultados](docs/screenshot.jpg)
+![AeroPlan — planejamento de uma área de exemplo](docs/resultados.jpg)
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/clima.jpg" alt="Análise climática"><br><sub><b>Análise climática</b> — viabilidade, risco e previsão dia a dia.</sub></td>
+    <td width="50%"><img src="docs/tela-inicial.jpg" alt="Tela inicial"><br><sub><b>Tela inicial</b> — fluxo em três passos.</sub></td>
+  </tr>
+</table>
 
 ## Funcionalidades
 
@@ -65,7 +72,7 @@ python scripts/validate_ntrip_live.py    # compara os catálogos com as fontes a
 
 ## Fontes de dados
 
-Mapas base (Esri, Google, CARTO/OSM), clima (Open-Meteo, MET Norway, BrasilAPI), estações RBMC (IBGE),
+Mapas base e rótulos (Esri World Imagery e Esri Reference), clima (Open-Meteo, MET Norway, BrasilAPI), estações RBMC (IBGE),
 GEODNET e Geo+. Os dados pertencem a seus respectivos provedores e estão sujeitos aos seus termos.
 
 ## Licença

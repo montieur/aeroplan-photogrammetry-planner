@@ -700,7 +700,7 @@ let map;
                 updateWhenZooming: false,
                 updateWhenIdle: true,
             };
-            /** Esri por baixo (CORS / PDF); sobrepõe-se se o Google falhar no zoom. */
+            /** Imagem de satélite Esri World Imagery (CORS-friendly, usada também na captura para PDF). */
             const esriImagery = L.tileLayer(
                 "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
                 Object.assign({}, imageryOpts, {
@@ -709,35 +709,27 @@ let map;
                     crossOrigin: "Anonymous",
                 })
             );
-            /** Google Satellite — nativo até ~21, depois o Leaflet amplia o último nível. */
-            const googleImagery = L.tileLayer(
-                "https://mt{s}.google.com/vt/lyrs=s&hl=pt-BR&x={x}&y={y}&z={z}",
-                Object.assign({}, imageryOpts, {
-                    subdomains: ["0", "1", "2", "3"],
-                    attribution: "Imagem © Google",
-                    maxNativeZoom: 21,
-                })
-            );
+            // Rótulos: Esri Reference (sem chave de API). O antigo CARTO "voyager_only_labels"
+            // passou a devolver tiles "API KEY REQUIRED".
             const cartoLabels = L.tileLayer(
-                "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png",
+                "https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
                 {
-                    attribution: "© CARTO, OSM",
+                    attribution: "Esri",
                     crossOrigin: "Anonymous",
-                    subdomains: "abcd",
                     maxZoom: MAP_MAX_ZOOM,
-                    maxNativeZoom: 20,
+                    maxNativeZoom: 18,
                     errorTileUrl: TRANSPARENT_TILE,
                     keepBuffer: 4,
                     updateWhenZooming: false,
                 }
             );
             baseImageryFallbackLayer = esriImagery;
-            baseImageryLayer = googleImagery;
+            baseImageryLayer = null;
             baseLabelsLayer = cartoLabels;
 
             map = L.map("map", {
                 zoomControl: false,
-                layers: [esriImagery, googleImagery, cartoLabels],
+                layers: [esriImagery, cartoLabels],
                 preferCanvas: true,
                 maxZoom: MAP_MAX_ZOOM,
                 fadeAnimation: false,
