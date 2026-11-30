@@ -528,7 +528,7 @@
                 { name: "mountpoint", sqlType: "TEXT" },
                 { name: "caster", sqlType: "TEXT" },
             ]);
-            registerGeomTable(tn, "NTRIP (≤50 km)", "Mountpoints RBMC / GEODNET / Geo+ relativos ao centróide", "POINT", srsId);
+            registerGeomTable(tn, "NTRIP (≤50 km)", "Mountpoints RBMC / GEODNET relativos ao centróide", "POINT", srsId);
             let rbmcFeats = data.rbmcStationFeaturesProjected;
             if (!rbmcFeats || !rbmcFeats.length) {
                 rbmcFeats = data.rbmcStations.map((b) => ({

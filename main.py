@@ -102,13 +102,6 @@ NTRIP_ALLOWED_HOSTS = frozenset(
         "rtk.geodnet.com",
         "ntrip.geodnet.com",
         "caster.geodnet.com",
-        "ntrip.geoplusbrasil.com",
-        "caster.geoplusbrasil.com",
-        "rtk.geoplusbrasil.com",
-        "gnss.geoplusbrasil.com",
-        "ntrip.guandalinibr.com",
-        "ntrip.guandalini.com.br",
-        "br.hxgnsmartnet.com",
     }
 )
 NTRIP_PORT = 2101

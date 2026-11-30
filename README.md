@@ -19,7 +19,7 @@ estima produtividade e clima, encontra bases GNSS/RTK próximas e exporta relat�
 - **Espaço aéreo:** verifica interseção com zonas de restrição de voo (GEO zones) e mostra o impacto.
 - **Produtividade:** GSD, número de imagens, pontos LiDAR, tempo total e dias de campanha por equipamento.
 - **Clima:** previsão de 14 dias (Open-Meteo, MET Norway, BrasilAPI/CPTEC) e análise de viabilidade de voo.
-- **Bases GNSS/RTK:** catálogo e consulta ao vivo de estações RBMC (IBGE), GEODNET e Geo+ até 50 km da área.
+- **Bases GNSS/RTK:** catálogo e consulta ao vivo de estações RBMC (IBGE) e GEODNET até 50 km da área. Para o GEODNET, mostra o identificador real da estação (e não o mount virtual `AUTO`).
 - **Coordenadas:** SIRGAS 2000 / UTM (EPSG 31971–31985) com detecção automática de zona.
 - **Exportação:** relatório PDF de planejamento, PDF só climático, KML (DJI Pilot 2) e GeoPackage.
 
@@ -73,7 +73,7 @@ python scripts/validate_ntrip_live.py    # compara os catálogos com as fontes a
 ## Fontes de dados
 
 Mapas base e rótulos (Esri World Imagery e Esri Reference), clima (Open-Meteo, MET Norway, BrasilAPI), estações RBMC (IBGE),
-GEODNET e Geo+. Os dados pertencem a seus respectivos provedores e estão sujeitos aos seus termos.
+e GEODNET. Os dados pertencem a seus respectivos provedores e estão sujeitos aos seus termos.
 
 ## Licença
 

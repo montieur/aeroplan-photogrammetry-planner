@@ -2845,34 +2845,6 @@ let map;
             return __rbmcCatalogCache;
         }
 
-        const GEOPLUS_CATALOG_MINIMUM = [
-            { code: "ALMC", name: "Maceió", lat: -9.465279, lon: -35.82654, source: "rbmc_code" },
-            { code: "ESVT", name: "Vitória", lat: -20.315, lon: -40.312, source: "city" },
-            { code: "PBPT", name: "Patos", lat: -7.074893, lon: -37.286313, source: "rbmc_code" },
-            { code: "PEAF", name: "Afogados da Ingazeira", lat: -7.764112, lon: -37.631955, source: "rbmc_code" },
-            { code: "PBCG", name: "Campina Grande", lat: -7.213748, lon: -35.9071, source: "rbmc_code" },
-            { code: "PERE", name: "Recife", lat: -8.050964, lon: -34.951516, source: "rbmc_code" },
-            { code: "PEPE", name: "Petrolina", lat: -9.384418, lon: -40.506124, source: "rbmc_code" },
-            { code: "RNMS", name: "Mossoró", lat: -5.24549, lon: -37.320398, source: "geoplus_monografia" },
-        ];
-        let __geoplusCatalogCache = null;
-        async function loadGeoplusOfficialCatalog() {
-            if (__geoplusCatalogCache) return __geoplusCatalogCache;
-            try {
-                const res = await fetch("geoplus_stations.json", { cache: "no-store" });
-                if (res.ok) {
-                    const j = await res.json();
-                    warnIfCatalogStale("Geo+", j);
-                    if (j.stations && j.stations.length > 0) {
-                        __geoplusCatalogCache = j.stations;
-                        return __geoplusCatalogCache;
-                    }
-                }
-            } catch (_) {}
-            __geoplusCatalogCache = GEOPLUS_CATALOG_MINIMUM;
-            return __geoplusCatalogCache;
-        }
-
         const GEODNET_CATALOG_MINIMUM = [
             { code: "40D95A56A8B4", name: "Parelhas (RN)", lat: -6.68196, lon: -36.667426, status: "ACTIVE" },
             { code: "40D95A56E682", name: "Acari (RN)", lat: -6.528951, lon: -36.642293, status: "ACTIVE" },
@@ -2894,15 +2866,6 @@ let map;
             } catch (_) {}
             __geodnetCatalogCache = GEODNET_CATALOG_MINIMUM;
             return __geodnetCatalogCache;
-        }
-
-        function geoplusSourceNote(source, online) {
-            let note = "Catálogo Geo+ (sede municipal)";
-            if (source === "rbmc_code") note = "Catálogo Geo+ (coord. RBMC)";
-            else if (source === "geoplus_monografia") note = "Catálogo Geo+ (monografia)";
-            if (online === true) note += " · online";
-            else if (online === false) note += " · offline";
-            return note;
         }
 
         function selectRbmcStationsForAoi(centroid, catalog) {
@@ -2961,20 +2924,6 @@ let map;
                 stationInfoApi: "https://rtk.geodnet.com/api/v3/station/info",
                 httpsApis: [
                     "https://rawdata.geodnet.com/api/rawdata/v1/stations",
-                ],
-            },
-            {
-                id: "geoplus",
-                label: "Geo+ Guandalini",
-                color: "#f59e0b",
-                casters: [
-                    { host: "ntrip.geoplusbrasil.com", port: 2101 },
-                    { host: "caster.geoplusbrasil.com", port: 2101 },
-                    { host: "rtk.geoplusbrasil.com", port: 2101 },
-                    { host: "gnss.geoplusbrasil.com", port: 2101 },
-                    { host: "ntrip.guandalinibr.com", port: 2101 },
-                    { host: "ntrip.guandalini.com.br", port: 2101 },
-                    { host: "br.hxgnsmartnet.com", port: 2101 },
                 ],
             },
         ];
@@ -3912,31 +3861,6 @@ let map;
                 const csvCat = await loadRbmcOfficialCatalog();
                 mergeRows(csvCat, false);
             }
-            if (network.id === "geoplus") {
-                const catalog = await loadGeoplusOfficialCatalog();
-                const have = new Set(
-                    stations.map((s) => String(s.mountpoint || s.code || "").toUpperCase())
-                );
-                catalog.forEach((s) => {
-                    const code = String(s.code || "").toUpperCase();
-                    if (!code || have.has(code)) return;
-                    have.add(code);
-                    stations.push({
-                        code: s.code,
-                        mountpoint: s.code,
-                        name: s.code + " — " + s.name,
-                        lat: s.lat,
-                        lon: s.lon,
-                        networkId: "geoplus",
-                        networkLabel: network.label,
-                        color: network.color,
-                        casterHost: "catálogo Geo+",
-                        typeLabel: "Estação Geo+ (NTRIP)",
-                        stationStatus: s.online === true ? "ONLINE" : s.online === false ? "OFFLINE" : "",
-                        sourceNote: geoplusSourceNote(s.source, s.online),
-                    });
-                });
-            }
             if (network.id === "geodnet") {
                 const catalog = await loadGeodnetOfficialCatalog();
                 const have = new Set(
@@ -3951,7 +3875,7 @@ let map;
                     const status = String(s.status || "").toUpperCase();
                     const row = {
                         code: s.code || s.name,
-                        mountpoint: "AUTO",
+                        mountpoint: String(s.code || s.name || "").trim(),
                         name: s.name || s.code,
                         lat: s.lat,
                         lon: s.lon,
@@ -3961,7 +3885,7 @@ let map;
                         casterHost: "rtk.geodnet.com:2101",
                         typeLabel: network.label + " (NTRIP)",
                         stationStatus: status,
-                        sourceNote: "Catálogo GEODNET · mount AUTO",
+                        sourceNote: "Catálogo GEODNET · estação " + String(s.code || s.name || "") + " (mount individual requer conta GEODNET; AUTO = base virtual)",
                     };
                     stations.push(refreshGeodnetSourceNote(row));
                 });
@@ -4029,7 +3953,7 @@ let map;
                 }
                 document.getElementById("rbmc-count").innerHTML =
                     nLive === 0
-                        ? '<span class="text-amber-400 font-bold">0 mountpoints</span> <span class="text-slate-500 normal-case font-normal">a ≤50 km (RBMC · GEODNET · Geo+)</span>' +
+                        ? '<span class="text-amber-400 font-bold">0 mountpoints</span> <span class="text-slate-500 normal-case font-normal">a ≤50 km (RBMC · GEODNET)</span>' +
                           geodBit
                         : `<b class="text-white">${nLive}</b> NTRIP ≤50 km · ${bits.join(" · ")}` +
                           geodBit;
@@ -4060,7 +3984,7 @@ let map;
                         .addTo(rbmcLayerGroup);
                 });
 
-                let centroidGeod = "Referência das baselines NTRIP (RBMC · GEODNET · Geo+)";
+                let centroidGeod = "Referência das baselines NTRIP (RBMC · GEODNET)";
                 if (geodQ && geodQ.queried) {
                     if (!geodQ.hasCoverage) {
                         centroidGeod = "GEODNET: sem cobertura neste ponto";
@@ -4088,7 +4012,7 @@ let map;
                     '<div class="text-[7.5px] font-bold text-slate-400 uppercase tracking-widest mb-1">Mountpoints NTRIP ≤50 km</div>';
 
                 if (rbmcBases.length === 0) {
-                    htmlList = `<div class="text-[8px] text-amber-400/90 font-mono border-b border-slate-700/50 pb-1">Nenhum mountpoint RBMC / GEODNET / Geo+ a ≤50 km. Se o caster Geo+ for privado, a sourcetable pode exigir conta.</div>`;
+                    htmlList = `<div class="text-[8px] text-amber-400/90 font-mono border-b border-slate-700/50 pb-1">Nenhum mountpoint RBMC / GEODNET a ≤50 km. O caster GEODNET só expõe bases virtuais (AUTO); estações individuais exigem conta.</div>`;
                     legendHtml += `<div class="text-[7px] text-slate-400 font-mono leading-tight">Nenhuma estação a ≤50 km.</div>`;
                 } else {
                     rbmcBases.forEach((b) => {
@@ -9320,7 +9244,7 @@ let map;
                 }
 
                 // RBMC no PDF: mesma lista que mapa/legenda (≤50 km ao centróide)
-                let rbmcText = '<span style="color:#64748b;">Nenhum mountpoint NTRIP (RBMC, GEODNET ou Geo+) a ≤50 km do centróide.</span>';
+                let rbmcText = '<span style="color:#64748b;">Nenhum mountpoint NTRIP (RBMC ou GEODNET) a ≤50 km do centróide.</span>';
                 if (window.__rbmcCatalogFailed) {
                     rbmcText = '<span style="color:#ef4444; font-weight:bold;">Erro ao explorar os casters NTRIP.</span>';
                 } else if (window.activeRBMCs && window.activeRBMCs.length > 0) {
@@ -9588,7 +9512,7 @@ let map;
                                                 <td style="padding:7px 10px;border:1px solid #cbd5e1;word-break:break-word;">${stats.numLines} faixas · ${stats.distanceKm.toFixed(1)} km lineares · linear ~${Math.round(stats.detLinearMin)} min + curvas ~${Math.round(stats.detTurnsMin)} min</td>
                                             </tr>
                                             <tr style="background-color:#f0fdf4;">
-                                                <td style="padding:7px 10px;border:1px solid #cbd5e1;font-weight:900;color:#15803d;vertical-align:top;">NTRIP ≤50 km (RBMC · GEODNET · Geo+)</td>
+                                                <td style="padding:7px 10px;border:1px solid #cbd5e1;font-weight:900;color:#15803d;vertical-align:top;">NTRIP ≤50 km (RBMC · GEODNET)</td>
                                                 <td style="padding:7px 10px;border:1px solid #cbd5e1;font-size:9px;line-height:1.45;word-break:break-word;">${rbmcText}</td>
                                             </tr>
                                             <tr>

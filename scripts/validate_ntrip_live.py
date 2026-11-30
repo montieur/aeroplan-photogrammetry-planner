@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Valida catálogos NTRIP (RBMC, Geo+, GEODNET) contra fontes ao vivo."""
+"""Valida catálogos NTRIP (RBMC, GEODNET) contra fontes ao vivo."""
 import json
 import math
 import re
@@ -163,67 +163,6 @@ def validate_rbmc():
     }
 
 
-def parse_geoplus_html(html):
-    updated = ""
-    m = re.search(r"atualizado em:\s*([0-9/:\s]+)", html, re.I)
-    if m:
-        updated = m.group(1).strip()
-    rows = []
-    for m in re.finditer(
-        r"<tr[^>]*>\s*<td[^>]*>\s*([A-Z0-9]{4})\s*</td>\s*<td[^>]*>\s*([^<]+?)\s*</td>\s*<td[^>]*>(.*?)</td>",
-        html,
-        re.I | re.S,
-    ):
-        code = m.group(1).upper()
-        city = re.sub(r"\s+", " ", m.group(2)).strip()
-        cell = m.group(3)
-        online = bool(re.search(r"online|fa-check|✓|check", cell, re.I))
-        offline = bool(re.search(r"offline|fa-times|✘|times", cell, re.I))
-        if not online and not offline:
-            continue
-        rows.append({"code": code, "city": city, "online": online and not offline})
-    if not rows:
-        # fallback: markdown-ish / plain
-        for m in re.finditer(r"\b([A-Z]{2}[A-Z0-9]{2})\b.*?\b(Online|Offline)\b", html, re.I):
-            rows.append(
-                {
-                    "code": m.group(1).upper(),
-                    "city": "",
-                    "online": m.group(2).lower() == "online",
-                }
-            )
-    by = {}
-    for r in rows:
-        by[r["code"]] = r
-    return updated, list(by.values())
-
-
-def validate_geoplus():
-    local = load_json("geoplus_stations.json")
-    local_by = {s["code"].upper(): s for s in local["stations"]}
-    raw, status, ctype = http_get("https://geoplusbrasil.com/statuseras.php")
-    html = raw.decode("utf-8", "replace")
-    updated, live = parse_geoplus_html(html)
-    live_by = {s["code"]: s for s in live}
-    live_codes = set(live_by)
-    local_codes = set(local_by)
-    return {
-        "http_status": status,
-        "updated": updated,
-        "live_total": len(live_codes),
-        "live_online": sum(1 for s in live if s["online"]),
-        "live_offline": sum(1 for s in live if not s["online"]),
-        "catalog_total": len(local_codes),
-        "missing_in_catalog": sorted(live_codes - local_codes),
-        "extra_in_catalog": sorted(local_codes - live_codes),
-        "has_PBPT": "PBPT" in live_codes,
-        "PBPT_online": (live_by.get("PBPT") or {}).get("online"),
-        "html": html,
-        "live": live,
-        "live_by": live_by,
-    }
-
-
 def validate_geodnet():
     st_text = ""
     st_rows = []
@@ -327,22 +266,6 @@ def main():
         print(k, rbmc[k])
     print("coord_drift_ge2km", rbmc["coord_drift_ge2km"][:10])
 
-    print("\n-- Geo+ --")
-    geo = validate_geoplus()
-    for k in (
-        "http_status",
-        "updated",
-        "live_total",
-        "live_online",
-        "live_offline",
-        "catalog_total",
-        "missing_in_catalog",
-        "extra_in_catalog",
-        "has_PBPT",
-        "PBPT_online",
-    ):
-        print(k, geo[k])
-
     print("\n-- GEODNET --")
     geod = validate_geodnet()
     for k in (
@@ -361,7 +284,6 @@ def main():
     report = {
         "checked_at": now,
         "rbmc": {k: v for k, v in rbmc.items() if k not in ("text", "live_by")},
-        "geoplus": {k: v for k, v in geo.items() if k not in ("html", "live", "live_by")},
         "geodnet": {k: v for k, v in geod.items() if k != "stations_br"},
         "ibge_csv": csv_try,
     }
@@ -369,7 +291,7 @@ def main():
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print("\nWrote ntrip_validation_report.json")
-    return rbmc, geo, geod
+    return rbmc, geod
 
 
 if __name__ == "__main__":
